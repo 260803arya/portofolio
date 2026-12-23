@@ -211,7 +211,7 @@
       width: 100%; height: 100%; object-fit: contain; display: block; border: 0;
       transition: transform 0.35s ease;
     }
-    .media-card:hover .thumb img { transform: scale(1.04); }
+    .media-card:hover .thumb img { transform: scale(1.05); }
     .media-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
@@ -319,6 +319,28 @@
       border: 0;
       transform: scale(var(--frame-scale));
       transform-origin: 0 0;
+    }
+    .detail-video-box {
+      display: none;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .detail-video-box.show { display: block; }
+    .detail-video-box video {
+      width: 100%;
+      max-height: 620px;
+      display: block;
+      background: #05070b;
+    }
+    .video-note {
+      padding: 12px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
     }
     .detail-placeholder {
       height: 260px;
@@ -589,19 +611,20 @@
       <h2 class="sec-title">Projects</h2>
       <div class="grid-2">
         <article class="media-card">
-          <div class="thumb"><img src="assets/project-lnf.png" alt="Lost and Found Web System" onerror="this.style.display='none';" /></div>
-          <div class="media-body">
-            <div class="badge-row"><span class="badge">Laravel</span><span class="badge">UAT</span></div>
-            <h3>Sistem Informasi Lost &amp; Found</h3>
-            <p>Aplikasi web pencatatan barang hilang/ditemukan dan pelacakan status klaim.</p>
+          <div class="thumb">
+            <img src="assets/project-lnf.png" alt="Sistem Informasi Lost and Found di PT Kereta Commuter Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="thumb-placeholder" style="display:none;">
+              <strong>Sistem Informasi Lost &amp; Found</strong>
+              <span>Simpan gambar di assets/project-lnf.png</span>
+            </div>
           </div>
-        </article>
-        <article class="media-card">
-          <div class="thumb"><img src="assets/project-sql.png" alt="Indonesia Stock Market Analytics" onerror="this.style.display='none';" /></div>
           <div class="media-body">
-            <div class="badge-row"><span class="badge">Power BI</span><span class="badge">CSV / Minutes</span></div>
-            <h3>Indonesia Stock Market Analytics</h3>
-            <p>Eksplorasi data historis dan intraday emiten Indonesia beserta struktur file `.pbip` di repositori.</p>
+            <div class="badge-row"><span class="badge">Laravel</span><span class="badge">MySQL</span><span class="badge">UAT</span></div>
+            <h3>Sistem Informasi Lost &amp; Found — PT Kereta Commuter Indonesia</h3>
+            <p>Aplikasi web pencatatan barang hilang/ditemukan, pelacakan status klaim, RBAC, dan pengujian UAT di stasiun.</p>
+            <div class="card-actions">
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('lostAndFound')">Project Details</button>
+            </div>
           </div>
         </article>
       </div>
@@ -674,7 +697,7 @@
     </div>
   </footer>
 
-  <!-- Halaman Detail Dashboard (muncul saat klik Portofolio Details) -->
+  <!-- Halaman Detail Dashboard / Project (muncul saat klik Portofolio Details / Project Details) -->
   <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="detail-topbar">
       <div class="detail-topbar-inner">
@@ -696,12 +719,20 @@
       <div id="detailFrameWrap" class="detail-frame">
         <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
       </div>
+
+      <div id="detailVideoBox" class="detail-video-box">
+        <video id="detailVideo" controls preload="metadata" playsinline></video>
+        <div id="detailVideoNote" class="video-note">
+          Simpan file demo di folder <code>assets/</code> lalu isi <code>videoUrl</code> pada <code>CASE_STUDIES</code>.
+        </div>
+      </div>
+
       <div id="detailPlaceholder" class="detail-placeholder">
         <strong>Embed Power BI belum diatur</strong>
         <span>Isi <code>embedUrl</code> pada objek <code>CASE_STUDIES</code> untuk menampilkan dashboard interaktif.</span>
       </div>
 
-      <div class="detail-kicker">Dashboard Power BI · Analytics</div>
+      <div id="detailKicker" class="detail-kicker">Dashboard Power BI · Analytics</div>
       <h2 id="detailTitle" class="detail-title">Dataset Marketing Insights for E-Commerce Company</h2>
 
       <div class="author-row">
@@ -715,7 +746,7 @@
       <div class="case-block">
         <div class="case-text">
           <div class="case-num">01</div>
-          <h3>Project Overview</h3>
+          <h3 id="detailHeading1">Project Overview</h3>
           <p id="detailOverview">
             Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon,
             pajak kategori, serta profil pelanggan secara interaktif.
@@ -732,7 +763,7 @@
         </div>
         <div class="case-text">
           <div class="case-num">02</div>
-          <h3>Monitoring Focus</h3>
+          <h3 id="detailHeading2">Monitoring Focus</h3>
           <p id="detailFocus">
             ✓ Total Omzet · ✓ Total Marketing Spend · ✓ Kuantitas Produk · ✓ Efektivitas Kupon · ✓ Pajak per Kategori · ✓ Segmen Pelanggan
           </p>
@@ -742,7 +773,7 @@
       <div class="case-block">
         <div class="case-text">
           <div class="case-num">03</div>
-          <h3>Business Value</h3>
+          <h3 id="detailHeading3">Business Value</h3>
           <p id="detailValue">
             Membantu tim pemasaran dan manajemen mengevaluasi efisiensi anggaran iklan,
             mengidentifikasi produk unggulan, serta mengambil keputusan berbasis data.
@@ -764,39 +795,70 @@
   <script>
     const CASE_STUDIES = {
       ecommerce: {
+        kicker: 'Dashboard Power BI · Analytics',
         title: 'Dataset Marketing Insights for E-Commerce Company',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiMzlhNTlkMjgtY2Q3My00NjQ5LTlmZjgtYjM5NGY4NmY2MDU2IiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
+        videoUrl: '',
         fitFull: false,
+        heading1: 'Project Overview',
         overview: 'Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, serta profil pelanggan secara interaktif.',
+        heading2: 'Monitoring Focus',
         focus: '✓ Total Omzet · ✓ Total Marketing Spend · ✓ Kuantitas · ✓ Efektivitas Kupon · ✓ Pajak per Kategori · ✓ Profil Pelanggan',
+        heading3: 'Business Value',
         value: 'Membantu tim pemasaran memantau pencapaian target, mengevaluasi efisiensi biaya promosi, dan menentukan fokus kategori produk.',
         img: 'assets/dashboard_1.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Data Modeling']
       },
       stock: {
+        kicker: 'Dashboard Power BI · Analytics',
         title: 'Indonesia Stock Market',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNWE2M2RhOGQtYjgyOC00MmY1LWI0Y2MtMzIwMzA0ZWYyMzkzIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
+        videoUrl: '',
         fitFull: true,
+        heading1: 'Project Overview',
         overview: 'Dashboard eksplorasi pasar saham Indonesia untuk memantau pergerakan harga emiten, tren historis, dan ringkasan aktivitas perdagangan berbasis dataset CSV/menit.',
+        heading2: 'Monitoring Focus',
         focus: '✓ Pencarian Ticker Emiten · ✓ Tren Harga & Volatilitas · ✓ Perbandingan Periode · ✓ Ringkasan Volume',
+        heading3: 'Business Value',
         value: 'Membantu pembaca menyaring emiten, memahami dinamika harga secara visual, dan menelusuri data mentah di folder proyek GitHub.',
         img: 'assets/dashboard_2.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Indonesia Stock Market']
       },
       javaTourism: {
+        kicker: 'Dashboard Power BI · Analytics',
         title: 'Destinasi Wisata Pulau Jawa',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiOTliNTQyMTEtNTE4ZS00YzE5LTgxNzYtYjUwNGMxYjliN2JlIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
+        videoUrl: '',
         fitFull: false,
+        heading1: 'Project Overview',
         overview: 'Dashboard analisis data destinasi wisata di Pulau Jawa untuk membandingkan jumlah lokasi, kategori wisata, rata-rata rating, serta distribusi per provinsi.',
+        heading2: 'Monitoring Focus',
         focus: '✓ Filter Provinsi & Kota · ✓ Kategori Destinasi · ✓ Rating & Ulasan · ✓ Top Lokasi Wisata',
         value: 'Membantu pemetaan potensi pariwisata regional, identifikasi destinasi unggulan, dan perencanaan promosi berbasis data.',
         img: 'assets/dashboard_3.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Tourism Analytics']
+      },
+      lostAndFound: {
+        kicker: 'Web Information System · PT Kereta Commuter Indonesia',
+        title: 'Sistem Informasi Lost & Found — PT Kereta Commuter Indonesia',
+        embedUrl: '',
+        videoUrl: 'assets/lost-and-found-demo.mp4',
+        posterUrl: 'assets/project-lnf.png',
+        fitFull: false,
+        heading1: 'System Overview',
+        overview: 'Sistem informasi berbasis web untuk mendigitalisasi pencatatan barang hilang dan ditemukan, verifikasi penyerahan, serta pelacakan status klaim penumpang di PT Kereta Commuter Indonesia.',
+        heading2: 'Key Features & UAT',
+        focus: '✓ Pencatatan Barang & Bukti Foto · ✓ Role-Based Access Control (RBAC) · ✓ Pelacakan Status Klaim · ✓ Pengujian UAT Petugas',
+        value: 'Mengurangi ketergantungan pada arsip kertas, mempercepat pencarian data barang, dan meningkatkan akuntabilitas layanan Passenger Service.',
+        img: 'assets/project-lnf.png',
+        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI']
       }
     };
 
     const overlay = document.getElementById('detailOverlay');
     const frameWrap = document.getElementById('detailFrameWrap');
+    const videoBox = document.getElementById('detailVideoBox');
+    const videoEl = document.getElementById('detailVideo');
     const placeholder = document.getElementById('detailPlaceholder');
     const frame = document.getElementById('detailFrame');
 
@@ -804,10 +866,15 @@
       const data = CASE_STUDIES[key];
       if (!data) return;
 
+      document.getElementById('detailKicker').textContent = data.kicker || 'Dashboard Power BI · Analytics';
       document.getElementById('detailTitle').textContent = data.title;
+      document.getElementById('detailHeading1').textContent = data.heading1 || 'Project Overview';
+      document.getElementById('detailHeading2').textContent = data.heading2 || 'Monitoring Focus';
+      document.getElementById('detailHeading3').textContent = data.heading3 || 'Business Value';
       document.getElementById('detailOverview').textContent = data.overview;
       document.getElementById('detailFocus').textContent = data.focus;
       document.getElementById('detailValue').textContent = data.value;
+
       ['detailImg1', 'detailImg2', 'detailImg3'].forEach((id) => {
         const el = document.getElementById(id);
         el.style.display = '';
@@ -816,15 +883,24 @@
       const tagsEl = document.getElementById('detailTags');
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
 
-      frameWrap.classList.toggle('fit-full', Boolean(data.fitFull));
-      if (data.embedUrl) {
+      frame.src = '';
+      frameWrap.style.display = 'none';
+      frameWrap.classList.remove('fit-full');
+      videoBox.classList.remove('show');
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      placeholder.classList.remove('show');
+
+      if (data.videoUrl) {
+        videoEl.poster = data.posterUrl || data.img || '';
+        videoEl.src = data.videoUrl;
+        videoBox.classList.add('show');
+      } else if (data.embedUrl) {
+        frameWrap.classList.toggle('fit-full', Boolean(data.fitFull));
         frameWrap.style.display = '';
-        placeholder.classList.remove('show');
         frame.title = data.title;
         frame.src = data.embedUrl;
       } else {
-        frame.src = '';
-        frameWrap.style.display = 'none';
         placeholder.classList.add('show');
       }
 
@@ -835,6 +911,9 @@
 
     function closeCaseStudy() {
       frame.src = '';
+      videoEl.pause();
+      videoEl.removeAttribute('src');
+      videoBox.classList.remove('show');
       frameWrap.style.display = '';
       placeholder.classList.remove('show');
       frameWrap.classList.remove('fit-full');
