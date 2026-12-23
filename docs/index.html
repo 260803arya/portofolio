@@ -67,9 +67,13 @@
     .lead { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
+      display: inline-flex; align-items: center; gap: 7px;
       padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; transition: transform 0.22s ease; }
+    .btn:hover svg { transform: translateX(2px) scale(1.06); }
     .btn-amber { background: var(--accent); color: #111; border-color: var(--accent); }
 
     .hero-panel {
@@ -222,6 +226,7 @@
     .media-card p { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
     .card-actions { display: flex; gap: 8px; margin-top: 8px; }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 7px; }
+    .btn-sm svg { width: 14px; height: 14px; }
 
     /* Placeholder card for adding new portfolio items */
     .media-card.add-slot {
@@ -609,7 +614,13 @@
             <h3>Dataset Marketing Insights for E-Commerce Company</h3>
             <p>Analisis performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, dan profil pelanggan.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">Portofolio Details</button>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>Portofolio Details</span>
+              </button>
             </div>
           </div>
         </article>
@@ -623,7 +634,13 @@
             <h3>Indonesia Stock Market</h3>
             <p>Pemantauan pergerakan harga emiten Bursa Efek Indonesia, tren historis, volume transaksi, dan perbandingan antar sektor.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">Portofolio Details</button>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>Portofolio Details</span>
+              </button>
             </div>
           </div>
         </article>
@@ -641,7 +658,13 @@
             <h3>Destinasi Wisata Pulau Jawa</h3>
             <p>Analisis sebaran destinasi wisata, kategori atraksi, rating pengunjung, dan perbandingan antar provinsi di Pulau Jawa.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('javaTourism')">Portofolio Details</button>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('javaTourism')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 3v18h18" />
+                  <path d="m19 9-5 5-4-4-3 3" />
+                </svg>
+                <span>Portofolio Details</span>
+              </button>
             </div>
           </div>
         </article>
@@ -664,7 +687,12 @@
             <h3>Sistem Informasi Lost &amp; Found — PT Kereta Commuter Indonesia</h3>
             <p>Aplikasi web pencatatan barang hilang/ditemukan, pelacakan status klaim, RBAC, dan pengujian UAT di stasiun.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('lostAndFound')">Project Details</button>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('lostAndFound')">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span>Project Details</span>
+              </button>
             </div>
           </div>
         </article>
@@ -761,6 +789,7 @@
       <div id="detailVideoBox" class="detail-video-box">
         <video id="detailVideo" controls preload="metadata" playsinline></video>
         <div id="detailVideoNote" class="video-note">
+          Simpan file demo di folder <code>assets/</code> lalu isi <code>videoUrl</code> pada <code>CASE_STUDIES</code>.
         </div>
       </div>
 
