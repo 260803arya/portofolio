@@ -84,7 +84,7 @@
     .kpi strong { display: block; font-size: 15px; color: #fcd34d; }
     .kpi span { font-size: 12px; color: var(--muted); }
 
-    /* Pipeline strip (Gambar 1 di posisi Gambar 2) */
+    /* Pipeline strip */
     .pipeline-panel {
       background: var(--surface-2); border: 1px solid var(--border);
       border-radius: 12px; padding: 14px;
@@ -218,6 +218,18 @@
     .card-actions { display: flex; gap: 8px; margin-top: 8px; }
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 7px; }
 
+    /* Placeholder card for adding new portfolio items */
+    .media-card.add-slot {
+      border-style: dashed;
+      border-color: rgba(245, 158, 11, 0.35);
+      background: rgba(17, 20, 28, 0.6);
+    }
+    .thumb-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 6px; color: var(--muted); font-size: 12px; padding: 16px; text-align: center;
+    }
+
     /* Competencies */
     .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .comp-box {
@@ -303,6 +315,21 @@
       transform: scale(var(--frame-scale));
       transform-origin: 0 0;
     }
+    .detail-placeholder {
+      height: 260px;
+      background: var(--surface);
+      border: 1px dashed rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      padding: 20px;
+      text-align: center;
+    }
+    .detail-placeholder.show { display: flex; }
     .detail-kicker {
       margin: 22px 0 6px; font-size: 11px; letter-spacing: 0.14em;
       text-transform: uppercase; color: var(--accent); font-weight: 700;
@@ -510,8 +537,7 @@
             <h3>Dataset Marketing Insights for E-Commerce Company</h3>
             <p>Analisis performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, dan profil pelanggan.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">Buka Interaktif</button>
-              <a class="btn btn-sm" href="https://github.com/260803arya/portofolio/tree/main/projects/marketing-insights-ecommerce" target="_blank" rel="noopener noreferrer">Repo</a>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">Portofolio Details</button>
             </div>
           </div>
         </article>
@@ -525,8 +551,45 @@
             <h3>Indonesia Stock Market</h3>
             <p>Pemantauan pergerakan harga emiten Bursa Efek Indonesia, tren historis, volume transaksi, dan perbandingan antar sektor.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">Buka Interaktif</button>
-              <a class="btn btn-sm" href="https://github.com/260803arya/portofolio/tree/main/projects/indonesia-stock-market" target="_blank" rel="noopener noreferrer">Repo</a>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">Portofolio Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot tambahan: isi embedUrl, img, dan teks di CASE_STUDIES.porto3 -->
+        <article class="media-card add-slot">
+          <div class="thumb">
+            <img src="assets/dashboard_3.png" alt="Portofolio Baru 3" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="thumb-placeholder" style="display:none;">
+              <strong>+ Portofolio Baru</strong>
+              <span>Simpan gambar di assets/dashboard_3.png</span>
+            </div>
+          </div>
+          <div class="media-body">
+            <div class="badge-row"><span class="badge">Power BI</span><span class="badge">Draft</span></div>
+            <h3>Judul Portofolio Baru 3</h3>
+            <p>Ringkasan singkat dashboard atau proyek analitik berikutnya. Edit di CASE_STUDIES.porto3.</p>
+            <div class="card-actions">
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('porto3')">Portofolio Details</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slot tambahan: isi embedUrl, img, dan teks di CASE_STUDIES.porto4 -->
+        <article class="media-card add-slot">
+          <div class="thumb">
+            <img src="assets/dashboard_4.png" alt="Portofolio Baru 4" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div class="thumb-placeholder" style="display:none;">
+              <strong>+ Portofolio Baru</strong>
+              <span>Simpan gambar di assets/dashboard_4.png</span>
+            </div>
+          </div>
+          <div class="media-body">
+            <div class="badge-row"><span class="badge">Power BI</span><span class="badge">Draft</span></div>
+            <h3>Judul Portofolio Baru 4</h3>
+            <p>Ringkasan singkat dashboard atau proyek analitik berikutnya. Edit di CASE_STUDIES.porto4.</p>
+            <div class="card-actions">
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('porto4')">Portofolio Details</button>
             </div>
           </div>
         </article>
@@ -622,7 +685,7 @@
     </div>
   </footer>
 
-  <!-- Halaman Detail Dashboard (muncul saat klik Buka Interaktif) -->
+  <!-- Halaman Detail Dashboard (muncul saat klik Portofolio Details) -->
   <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="detail-topbar">
       <div class="detail-topbar-inner">
@@ -643,6 +706,10 @@
     <div class="detail-wrap">
       <div id="detailFrameWrap" class="detail-frame">
         <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
+      </div>
+      <div id="detailPlaceholder" class="detail-placeholder">
+        <strong>Embed Power BI belum diatur</strong>
+        <span>Isi <code>embedUrl</code> pada objek <code>CASE_STUDIES</code> untuk menampilkan dashboard interaktif.</span>
       </div>
 
       <div class="detail-kicker">Dashboard Power BI · Analytics</div>
@@ -726,20 +793,38 @@
         value: 'Membantu pembaca menyaring emiten, memahami dinamika harga secara visual, dan menelusuri data mentah di folder proyek GitHub.',
         img: 'assets/dashboard_2.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Indonesia Stock Market']
+      },
+      porto3: {
+        title: 'Judul Portofolio Baru 3',
+        embedUrl: '',
+        fitFull: false,
+        overview: 'Isi deskripsi singkat portofolio ke-3 di CASE_STUDIES.porto3.',
+        focus: '✓ KPI Utama · ✓ Filter Periode · ✓ Segmentasi Data',
+        value: 'Isi nilai bisnis atau dampak analitik dari dashboard ini.',
+        img: 'assets/dashboard_3.png',
+        tags: ['Power BI', 'DAX']
+      },
+      porto4: {
+        title: 'Judul Portofolio Baru 4',
+        embedUrl: '',
+        fitFull: false,
+        overview: 'Isi deskripsi singkat portofolio ke-4 di CASE_STUDIES.porto4.',
+        focus: '✓ KPI Utama · ✓ Filter Periode · ✓ Segmentasi Data',
+        value: 'Isi nilai bisnis atau dampak analitik dari dashboard ini.',
+        img: 'assets/dashboard_4.png',
+        tags: ['Power BI', 'SQL']
       }
     };
 
     const overlay = document.getElementById('detailOverlay');
     const frameWrap = document.getElementById('detailFrameWrap');
+    const placeholder = document.getElementById('detailPlaceholder');
     const frame = document.getElementById('detailFrame');
 
     function openCaseStudy(key) {
       const data = CASE_STUDIES[key];
       if (!data) return;
-      if (!data.embedUrl) {
-        alert('URL embed Power BI untuk Indonesia Stock Market belum diisi di CASE_STUDIES.stock.embedUrl.');
-        return;
-      }
+
       document.getElementById('detailTitle').textContent = data.title;
       document.getElementById('detailOverview').textContent = data.overview;
       document.getElementById('detailFocus').textContent = data.focus;
@@ -753,8 +838,17 @@
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
 
       frameWrap.classList.toggle('fit-full', Boolean(data.fitFull));
-      frame.title = data.title;
-      frame.src = data.embedUrl;
+      if (data.embedUrl) {
+        frameWrap.style.display = '';
+        placeholder.classList.remove('show');
+        frame.title = data.title;
+        frame.src = data.embedUrl;
+      } else {
+        frame.src = '';
+        frameWrap.style.display = 'none';
+        placeholder.classList.add('show');
+      }
+
       overlay.classList.add('open');
       overlay.scrollTop = 0;
       document.body.style.overflow = 'hidden';
@@ -762,6 +856,8 @@
 
     function closeCaseStudy() {
       frame.src = '';
+      frameWrap.style.display = '';
+      placeholder.classList.remove('show');
       frameWrap.classList.remove('fit-full');
       overlay.classList.remove('open');
       document.body.style.overflow = '';
