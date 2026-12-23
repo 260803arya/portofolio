@@ -842,6 +842,9 @@
   </div>
 
   <script>
+    const DETAIL_QUERY_KEY = 'detail';
+    const DETAIL_STORAGE_KEY = 'arya_active_detail';
+
     const CASE_STUDIES = {
       ecommerce: {
         kicker: 'Dashboard Power BI · Analytics',
@@ -945,7 +948,27 @@
     const gallerySection = document.getElementById('detailGallerySection');
     const galleryList = document.getElementById('detailGalleryList');
 
-    function openCaseStudy(key) {
+    function persistDetailKey(key) {
+      try {
+        if (key) {
+          sessionStorage.setItem(DETAIL_STORAGE_KEY, key);
+        } else {
+          sessionStorage.removeItem(DETAIL_STORAGE_KEY);
+        }
+      } catch (_) {}
+
+      try {
+        const url = new URL(window.location.href);
+        if (key) {
+          url.searchParams.set(DETAIL_QUERY_KEY, key);
+        } else {
+          url.searchParams.delete(DETAIL_QUERY_KEY);
+        }
+        window.history.replaceState({ detail: key || null }, '', url.toString());
+      } catch (_) {}
+    }
+
+    function openCaseStudy(key, options = {}) {
       const data = CASE_STUDIES[key];
       if (!data) return;
 
@@ -1008,9 +1031,13 @@
       overlay.classList.add('open');
       overlay.scrollTop = 0;
       document.body.style.overflow = 'hidden';
+
+      if (!options.skipPersist) {
+        persistDetailKey(key);
+      }
     }
 
-    function closeCaseStudy() {
+    function closeCaseStudy(options = {}) {
       frame.src = '';
       videoEl.pause();
       videoEl.removeAttribute('src');
@@ -1020,6 +1047,28 @@
       frameWrap.classList.remove('fit-full');
       overlay.classList.remove('open');
       document.body.style.overflow = '';
+
+      if (!options.skipPersist) {
+        persistDetailKey('');
+      }
+    }
+
+    function restoreDetailOnLoad() {
+      let key = '';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        key = params.get(DETAIL_QUERY_KEY) || '';
+      } catch (_) {}
+
+      if (!key) {
+        try {
+          key = sessionStorage.getItem(DETAIL_STORAGE_KEY) || '';
+        } catch (_) {}
+      }
+
+      if (key && CASE_STUDIES[key]) {
+        openCaseStudy(key, { skipPersist: false });
+      }
     }
 
     document.addEventListener('keydown', (e) => {
@@ -1027,6 +1076,21 @@
         closeCaseStudy();
       }
     });
+
+    window.addEventListener('popstate', () => {
+      let key = '';
+      try {
+        key = new URLSearchParams(window.location.search).get(DETAIL_QUERY_KEY) || '';
+      } catch (_) {}
+
+      if (key && CASE_STUDIES[key]) {
+        openCaseStudy(key, { skipPersist: true });
+      } else if (overlay.classList.contains('open')) {
+        closeCaseStudy({ skipPersist: true });
+      }
+    });
+
+    restoreDetailOnLoad();
   </script>
 </body>
 </html>
