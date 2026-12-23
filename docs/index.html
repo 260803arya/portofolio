@@ -331,16 +331,9 @@
     .detail-video-box.show { display: block; }
     .detail-video-box video {
       width: 100%;
-      max-height: 620px;
+      max-height: 680px;
       display: block;
       background: #05070b;
-    }
-    .video-note {
-      padding: 12px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
     }
     .detail-placeholder {
       height: 260px;
@@ -438,6 +431,12 @@
       background: var(--surface); border: 1px solid var(--border); color: #d1d5db;
     }
     .detail-footer-cta { margin-top: 28px; }
+
+    /* Mode video-only untuk overview Lost & Found */
+    .detail-wrap.video-only .case-block,
+    .detail-wrap.video-only .gallery-section {
+      display: none;
+    }
 
     @media (max-width: 820px) {
       .hero, .summary-card, .grid-2, .comp-grid, .pillars, .case-block, .gallery-item { grid-template-columns: 1fr; }
@@ -756,13 +755,10 @@
       </div>
     </div>
 
-    <div class="detail-wrap">
+    <div id="detailWrap" class="detail-wrap">
       <!-- Video Demo di paling atas -->
       <div id="detailVideoBox" class="detail-video-box">
         <video id="detailVideo" controls preload="metadata" playsinline></video>
-        <div id="detailVideoNote" class="video-note">
-          Simpan file demo di folder <code>assets/</code> lalu isi <code>videoUrl</code> pada <code>CASE_STUDIES</code>.
-        </div>
       </div>
 
       <!-- Embed Power BI -->
@@ -827,7 +823,6 @@
         </div>
       </div>
 
-      <!-- Galeri semua tampilan modul Lost & Found di samping keterangan -->
       <div id="detailGallerySection" class="gallery-section" style="display:none;">
         <h3 class="gallery-title">Tampilan Modul &amp; Detail Fitur Web Lost &amp; Found</h3>
         <div id="detailGalleryList" class="gallery-list"></div>
@@ -851,6 +846,7 @@
         title: 'Dataset Marketing Insights for E-Commerce Company',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiMzlhNTlkMjgtY2Q3My00NjQ5LTlmZjgtYjM5NGY4NmY2MDU2IiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: false,
         heading1: 'Project Overview',
         overview: 'Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, serta profil pelanggan secara interaktif.',
@@ -866,6 +862,7 @@
         title: 'Indonesia Stock Market',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNWE2M2RhOGQtYjgyOC00MmY1LWI0Y2MtMzIwMzA0ZWYyMzkzIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: true,
         heading1: 'Project Overview',
         overview: 'Dashboard eksplorasi pasar saham Indonesia untuk memantau pergerakan harga emiten, tren historis, dan ringkasan aktivitas perdagangan berbasis dataset CSV/menit.',
@@ -881,6 +878,7 @@
         title: 'Destinasi Wisata Pulau Jawa',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiOTliNTQyMTEtNTE4ZS00YzE5LTgxNzYtYjUwNGMxYjliN2JlIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: false,
         heading1: 'Project Overview',
         overview: 'Dashboard analisis data destinasi wisata di Pulau Jawa untuk membandingkan jumlah lokasi, kategori wisata, rata-rata rating, serta distribusi per provinsi.',
@@ -896,6 +894,7 @@
         embedUrl: '',
         videoUrl: 'assets/lost-and-found-demo.mp4',
         posterUrl: 'assets/lnf-dashboard.png',
+        videoOnly: true,
         fitFull: false,
         heading1: 'System Overview',
         overview: 'Sistem informasi berbasis web untuk mendigitalisasi pencatatan barang hilang dan ditemukan, verifikasi penyerahan, serta pelacakan status klaim penumpang di PT Kereta Commuter Indonesia.',
@@ -903,43 +902,12 @@
         focus: '✓ Analytics Overview & Filter Tanggal · ✓ Pencatatan Lost & Found · ✓ Alur Pengembalian · ✓ Manajemen Petugas & Aktivasi Akun',
         value: 'Mengurangi ketergantungan pada arsip kertas, mempercepat pencarian data barang, dan meningkatkan akuntabilitas layanan Passenger Service.',
         img: 'assets/lnf-dashboard.png',
-        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI'],
-        gallery: [
-          {
-            title: '01 · Dashboard Analytics Overview',
-            img: 'assets/lnf-dashboard.png',
-            desc: 'Menampilkan ringkasan KPI Total Laporan Lost, Total Laporan Found, Success Rate pengembalian, barang yang perlu dikirim ke gudang (>7 hari), donut chart Status Penyelesaian (Closed, Destroyed, Donated), tren bulanan Lost & Found, serta filter rentang tanggal.'
-          },
-          {
-            title: '02 · Laporan Kehilangan Barang (Lost)',
-            img: 'assets/lnf-lost.png',
-            desc: 'Mengelola data laporan kehilangan penumpang lengkap dengan nomor pelaporan per stasiun, identitas penumpang, nomor tiket, status (MATCHED / CLOSED), filter status & tanggal, ekspor PDF, serta aksi cepat (PDF, WhatsApp, pencocokan, edit, hapus).'
-          },
-          {
-            title: '03 · Laporan Temuan Barang (Found)',
-            img: 'assets/lnf-found.png',
-            desc: 'Mencatat barang temuan di stasiun/kereta beserta foto barang, kategori (Barang / Barang Berharga), lokasi stasiun, petugas pencatat, info penyelesaian, status pelacakan, filter, dan cetak PDF.'
-          },
-          {
-            title: '04 · Pengembalian Barang',
-            img: 'assets/lnf-return.png',
-            desc: 'Merekam proses serah terima barang ke pemilik dengan data pelaporan dan pengambilan, waktu proses (tanggal lapor & ambil), dokumentasi foto serah terima, filter tanggal, serta ekspor bukti PDF.'
-          },
-          {
-            title: '05 · Data Petugas Passenger Service',
-            img: 'assets/lnf-employees.png',
-            desc: 'Menampilkan daftar akun petugas aktif beserta foto/inisial, NIP/ID, wilayah penugasan, email, status aktif, serta kontrol penonaktifan akun.'
-          },
-          {
-            title: '06 · Permintaan Aktivasi Akun',
-            img: 'assets/lnf-approvals.png',
-            desc: 'Menyediakan antrean verifikasi pendaftaran pengguna baru lengkap dengan tanggal pengajuan, status menunggu, badge jumlah permintaan, dan tombol Setujui atau Tolak.'
-          }
-        ]
+        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI']
       }
     };
 
     const overlay = document.getElementById('detailOverlay');
+    const detailWrap = document.getElementById('detailWrap');
     const frameWrap = document.getElementById('detailFrameWrap');
     const videoBox = document.getElementById('detailVideoBox');
     const videoEl = document.getElementById('detailVideo');
@@ -989,7 +957,9 @@
       const tagsEl = document.getElementById('detailTags');
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
 
-      if (Array.isArray(data.gallery) && data.gallery.length > 0) {
+      detailWrap.classList.toggle('video-only', Boolean(data.videoOnly));
+
+      if (!data.videoOnly && Array.isArray(data.gallery) && data.gallery.length > 0) {
         galleryList.innerHTML = data.gallery.map((item, idx) => `
           <article class="gallery-item ${idx % 2 === 1 ? 'reverse' : ''}">
             <div class="gallery-media">
@@ -1042,6 +1012,7 @@
       videoEl.pause();
       videoEl.removeAttribute('src');
       videoBox.classList.remove('show');
+      detailWrap.classList.remove('video-only');
       frameWrap.style.display = '';
       placeholder.classList.remove('show');
       frameWrap.classList.remove('fit-full');
