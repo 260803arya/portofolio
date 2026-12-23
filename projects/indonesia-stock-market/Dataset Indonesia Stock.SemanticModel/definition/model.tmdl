@@ -1,0 +1,36 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Transform File from daily'
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup 'Transform File from daily\Helper Queries'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DaftarSaham","daily","Sample File","Parameter1","Transform Sample File","Transform File"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DaftarSaham
+ref table DateTableTemplate_c89d3b74-1c4e-40d7-9488-461b445db053
+ref table LocalDateTable_404a0357-a3f9-40a0-ab01-426d3f57d707
+ref table LocalDateTable_1e3a5524-488f-4225-ab78-a9f363a5a242
+ref table LocalDateTable_fd161362-573c-4b29-a69c-fc019c4e7cb3
+ref table LocalDateTable_c2da7bb9-e5b6-4efb-b0fb-0870f14e0e55
+ref table LocalDateTable_fcb03754-b12f-473b-923d-0cf0be9919a8
+ref table LocalDateTable_3e6e1513-1217-4550-835d-78fa94fe15c8
+ref table daily
+ref table LocalDateTable_60c29cf6-d19f-4ced-b9fe-d47a14409ef7
+
+ref cultureInfo en-US
+

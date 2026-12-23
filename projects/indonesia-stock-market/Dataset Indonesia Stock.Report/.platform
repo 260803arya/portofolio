@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dataset Indonesia Stock"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "51757d0e-74b3-4251-abe4-e6808d379454"
+  }
+}

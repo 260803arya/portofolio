@@ -1,0 +1,39 @@
+relationship 3cea7ee3-c361-42bd-9539-b52f9018b7db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.MinutesFirstAdded
+	toColumn: LocalDateTable_404a0357-a3f9-40a0-ab01-426d3f57d707.Date
+
+relationship b287faeb-f76c-4b86-b225-9e4b7d125044
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.MinutesLastUpdated
+	toColumn: LocalDateTable_1e3a5524-488f-4225-ab78-a9f363a5a242.Date
+
+relationship bf6efed2-e149-463a-88cf-448b29422cfb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.HourlyFirstAdded
+	toColumn: LocalDateTable_fd161362-573c-4b29-a69c-fc019c4e7cb3.Date
+
+relationship 1def3a09-3da1-48a1-b4e8-a65407206497
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.HourlyLastUpdated
+	toColumn: LocalDateTable_c2da7bb9-e5b6-4efb-b0fb-0870f14e0e55.Date
+
+relationship 5a9e031a-d4e1-49ef-853a-32617a006f16
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.DailyFirstAdded
+	toColumn: LocalDateTable_fcb03754-b12f-473b-923d-0cf0be9919a8.Date
+
+relationship 7fc58294-8938-45a0-af6e-669293829ebb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: DaftarSaham.DailyLastUpdated
+	toColumn: LocalDateTable_3e6e1513-1217-4550-835d-78fa94fe15c8.Date
+
+relationship 4cb2b046-e4e4-47ad-90a6-81887d129faa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: daily.timestamp
+	toColumn: LocalDateTable_60c29cf6-d19f-4ced-b9fe-d47a14409ef7.Date
+
+relationship 84bedead-13a2-7bc1-41ae-e12581be39d5
+	fromColumn: daily.Code
+	toColumn: DaftarSaham.Code
+

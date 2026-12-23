@@ -1,0 +1,177 @@
+table DaftarSaham
+	lineageTag: 2aa22578-e125-4c1e-a384-55ecf3424b35
+
+	column Code
+		dataType: string
+		lineageTag: 833cc052-e38e-4ddb-b550-ed159f6e25f8
+		summarizeBy: none
+		sourceColumn: Code
+
+		annotation SummarizationSetBy = User
+
+	column Name
+		dataType: string
+		lineageTag: 06b6741e-5f89-4df8-9308-98a047d4a8da
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListingDate
+		dataType: string
+		lineageTag: b58e7ac0-1251-4745-a72e-3c60a055e523
+		summarizeBy: none
+		sourceColumn: ListingDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Shares
+		dataType: double
+		formatString: #,0
+		lineageTag: b727e1cc-4df7-45bd-90b1-08f626dd72a4
+		summarizeBy: sum
+		sourceColumn: Shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListingBoard
+		dataType: string
+		lineageTag: 66fac66e-4fd1-4b95-a29d-21cec3b41e29
+		summarizeBy: none
+		sourceColumn: ListingBoard
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sector
+		dataType: string
+		lineageTag: 1788d945-9e93-4e2b-a166-663e4f0be482
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastPrice
+		dataType: double
+		formatString: #,0
+		lineageTag: 1fd8896e-b68b-4841-a9e6-12107e08b90b
+		summarizeBy: sum
+		sourceColumn: LastPrice
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column MarketCap
+		dataType: double
+		formatString: #,0
+		lineageTag: 47b87aab-44e1-41bf-827f-1dbc72f808f1
+		summarizeBy: sum
+		sourceColumn: MarketCap
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesFirstAdded
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 59cdceee-44b7-48b3-afc9-b7980971a690
+		summarizeBy: none
+		sourceColumn: MinutesFirstAdded
+
+		variation Variation
+			isDefault
+			relationship: 3cea7ee3-c361-42bd-9539-b52f9018b7db
+			defaultHierarchy: LocalDateTable_404a0357-a3f9-40a0-ab01-426d3f57d707.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinutesLastUpdated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0f5a4ced-7935-4b3a-b7e2-4a8ef8fac476
+		summarizeBy: none
+		sourceColumn: MinutesLastUpdated
+
+		variation Variation
+			isDefault
+			relationship: b287faeb-f76c-4b86-b225-9e4b7d125044
+			defaultHierarchy: LocalDateTable_1e3a5524-488f-4225-ab78-a9f363a5a242.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyFirstAdded
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 53704de0-e3a3-44f2-ad75-36fb17373a4d
+		summarizeBy: none
+		sourceColumn: HourlyFirstAdded
+
+		variation Variation
+			isDefault
+			relationship: bf6efed2-e149-463a-88cf-448b29422cfb
+			defaultHierarchy: LocalDateTable_fd161362-573c-4b29-a69c-fc019c4e7cb3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column HourlyLastUpdated
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c4fddea6-c2aa-4bea-aae1-b17f4e678808
+		summarizeBy: none
+		sourceColumn: HourlyLastUpdated
+
+		variation Variation
+			isDefault
+			relationship: 1def3a09-3da1-48a1-b4e8-a65407206497
+			defaultHierarchy: LocalDateTable_c2da7bb9-e5b6-4efb-b0fb-0870f14e0e55.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column DailyFirstAdded
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dd0db665-9f3d-42df-8a95-e3ed4501a00d
+		summarizeBy: none
+		sourceColumn: DailyFirstAdded
+
+		variation Variation
+			isDefault
+			relationship: 5a9e031a-d4e1-49ef-853a-32617a006f16
+			defaultHierarchy: LocalDateTable_fcb03754-b12f-473b-923d-0cf0be9919a8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DailyLastUpdated
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3de0632a-62af-4b2e-b056-e32b944a4cb0
+		summarizeBy: none
+		sourceColumn: DailyLastUpdated
+
+		variation Variation
+			isDefault
+			relationship: 7fc58294-8938-45a0-af6e-669293829ebb
+			defaultHierarchy: LocalDateTable_3e6e1513-1217-4550-835d-78fa94fe15c8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DaftarSaham = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("D:\PowerBI\Indonesia Stock Dataset\DaftarSaham.csv"),[Delimiter=",", Columns=14, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Code", type text}, {"Name", type text}, {"ListingDate", type text}, {"Shares", Int64.Type}, {"ListingBoard", type text}, {"Sector", type text}, {"LastPrice", Int64.Type}, {"MarketCap", Int64.Type}, {"MinutesFirstAdded", type datetime}, {"MinutesLastUpdated", type datetime}, {"HourlyFirstAdded", type datetime}, {"HourlyLastUpdated", type datetime}, {"DailyFirstAdded", type date}, {"DailyLastUpdated", type date}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"MarketCap", type number}, {"Shares", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
