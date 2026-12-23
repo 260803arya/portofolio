@@ -282,7 +282,7 @@
         </p>
         <div class="btn-row">
           <a class="btn btn-amber" href="#portfolio">View Portofolio</a>
-          <a class="btn" href="assets/CV%20Arya%20Fadila.pdf" download="CV Arya Fadila.pdf">Download CV</a>
+          <a class="btn" href="assets/CV-Arya-Fadila.pdf" download="CV-Arya-Fadila.pdf">Download CV</a>
         </div>
       </div>
       <div class="hero-panel">
@@ -299,7 +299,7 @@
       <h2 class="sec-title">Professional Summary</h2>
       <div class="summary-card">
         <div class="avatar-box">
-          <img src="assets/Foto Arya Fadila.jpg" alt="Arya Fadila" onerror="this.style.display='none';this.parentElement.textContent='Foto Profil';" />
+          <img src="assets/foto-profil.jpg" alt="Arya Fadila" onerror="this.style.display='none';this.parentElement.textContent='Foto Profil';" />
         </div>
         <div>
           <p style="margin:0;color:#d1d5db;">
@@ -373,21 +373,22 @@
             <p>Analisis performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, dan profil pelanggan.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">Buka Interaktif</button>
-              <a class="btn btn-sm" href="https://github.com/260803arya/portofolio" target="_blank" rel="noopener noreferrer">Repo</a>
+              <a class="btn btn-sm" href="https://github.com/260803arya/portofolio/tree/main/projects/marketing-insights-ecommerce" target="_blank" rel="noopener noreferrer">Repo</a>
             </div>
           </div>
         </article>
 
         <article class="media-card">
           <div class="thumb">
-            <img src="assets/dashboard-2.png" alt="Dashboard Kedua" onerror="this.style.display='none';this.parentElement.style.background='#171b26';" />
+            <img src="assets/dashboard-2.png" alt="Indonesia Stock Market Dashboard" onerror="this.style.display='none';this.parentElement.style.background='#171b26';" />
           </div>
           <div class="media-body">
-            <div class="badge-row"><span class="badge">SQL</span><span class="badge">DAX</span></div>
-            <h3>Judul Dashboard Kedua</h3>
-            <p>Ganti gambar thumbnail dan URL embed Power BI sesuai proyek berikutnya.</p>
+            <div class="badge-row"><span class="badge">Power BI</span><span class="badge">IDX Data</span><span class="badge">DAX</span></div>
+            <h3>Indonesia Stock Market</h3>
+            <p>Pemantauan pergerakan harga emiten Bursa Efek Indonesia, tren historis, volume transaksi, dan perbandingan antar sektor.</p>
             <div class="card-actions">
-              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('second')">Buka Interaktif</button>
+              <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">Buka Interaktif</button>
+              <a class="btn btn-sm" href="https://github.com/260803arya/portofolio/tree/main/projects/indonesia-stock-market" target="_blank" rel="noopener noreferrer">Repo</a>
             </div>
           </div>
         </article>
@@ -406,11 +407,11 @@
           </div>
         </article>
         <article class="media-card">
-          <div class="thumb"><img src="assets/project-sql.png" alt="Equity Analytics" onerror="this.style.display='none';" /></div>
+          <div class="thumb"><img src="assets/project-sql.png" alt="Indonesia Stock Market Analytics" onerror="this.style.display='none';" /></div>
           <div class="media-body">
-            <div class="badge-row"><span class="badge">SQL</span><span class="badge">Python</span></div>
-            <h3>Equity &amp; Market Analytics</h3>
-            <p>Eksplorasi data historis saham dan ringkasan metrik performa.</p>
+            <div class="badge-row"><span class="badge">Power BI</span><span class="badge">CSV / Minutes</span></div>
+            <h3>Indonesia Stock Market Analytics</h3>
+            <p>Eksplorasi data historis dan intraday emiten Indonesia beserta struktur file `.pbip` di repositori.</p>
           </div>
         </article>
       </div>
@@ -484,7 +485,7 @@
 
     <div class="detail-wrap">
       <div class="detail-frame">
-        <iframe id="detailFrame" title="Dataset Marketing Insights for E-Commerce Company" allowfullscreen="true"></iframe>
+        <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
       </div>
 
       <div class="detail-kicker">Dashboard Power BI · Analytics</div>
@@ -558,14 +559,14 @@
         img: 'assets/page-1.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Data Modeling']
       },
-      second: {
-        title: 'Judul Dashboard Kedua',
-        embedUrl: '',
-        overview: 'Isi ringkasan dashboard kedua Anda di bagian CASE_STUDIES pada script.',
-        focus: '✓ KPI Utama · ✓ Filter Periode · ✓ Perbandingan Tren',
-        value: 'Membantu pemangku kepentingan membaca metrik operasional lebih cepat.',
+      stock: {
+        title: 'Indonesia Stock Market',
+        embedUrl: '', // Tempel URL Publish to web Power BI Service di sini jika sudah tersedia
+        overview: 'Dashboard eksplorasi pasar saham Indonesia untuk memantau pergerakan harga emiten, tren historis, dan ringkasan aktivitas perdagangan berbasis dataset CSV/menit.',
+        focus: '✓ Pencarian Ticker Emiten · ✓ Tren Harga & Volatilitas · ✓ Perbandingan Periode · ✓ Ringkasan Volume',
+        value: 'Membantu pembaca menyaring emiten, memahami dinamika harga secara visual, dan menelusuri data mentah di folder proyek GitHub.',
         img: 'assets/dashboard-2.png',
-        tags: ['Power BI', 'SQL', 'DAX']
+        tags: ['Power BI', 'DAX', 'Power Query', 'Indonesia Stock Market']
       }
     };
 
@@ -576,7 +577,7 @@
       const data = CASE_STUDIES[key];
       if (!data) return;
       if (!data.embedUrl) {
-        alert('URL embed Power BI untuk dashboard ini belum diisi.');
+        alert('URL embed Power BI untuk Indonesia Stock Market belum diisi di CASE_STUDIES.stock.embedUrl.');
         return;
       }
       document.getElementById('detailTitle').textContent = data.title;
