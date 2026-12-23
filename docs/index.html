@@ -158,8 +158,21 @@
     .cta-box h2 { margin: 0 0 8px; font-size: 24px; }
     .cta-box p { margin: 0 0 18px; color: var(--muted); }
     footer {
-      padding: 24px 0 44px; text-align: center; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border);
+      padding: 24px 0 44px;
+      color: var(--muted);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      letter-spacing: 0.08em;
     }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-inner a:hover { color: var(--text); }
 
     /* Fullscreen Case Study / Embed View */
     .detail-overlay {
@@ -477,14 +490,19 @@
         <h2>Let's turn your data into strategy.</h2>
         <p>Terbuka untuk peluang Data Analyst, BI Developer, dan peran berbasis sistem informasi.</p>
         <div class="btn-row" style="justify-content:center;">
-          <a class="btn btn-amber" href="mailto:aryafadila628@gmail.com">Kirim Email</a>
-          <a class="btn" href="https://github.com/260803arya" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn btn-amber" href="mailto:aryafadila628@gmail.com">Email Me</a>
+          <a class="btn" href="https://www.linkedin.com/in/arya-fadila-a68692219/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>© 2026 Arya Fadila · GitHub Pages Portfolio</footer>
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 ARYA FADILA — INDONESIA</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
 
   <!-- Halaman Detail Dashboard (muncul saat klik Buka Interaktif) -->
   <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
