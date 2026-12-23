@@ -391,6 +391,47 @@
       transition: transform 0.35s ease;
     }
     .case-media:hover img { transform: scale(1.05); }
+
+    /* Gallery modul Lost & Found di bawah detail utama */
+    .gallery-section { margin-top: 30px; }
+    .gallery-title {
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fcd34d;
+    }
+    .gallery-list { display: grid; gap: 18px; }
+    .gallery-item {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .gallery-item.reverse .gallery-text { order: 2; }
+    .gallery-media {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .gallery-media:hover img { transform: scale(1.05); }
+    .gallery-text h4 { margin: 0 0 8px; font-size: 18px; color: var(--text); }
+    .gallery-text p { margin: 0; font-size: 14px; color: var(--muted); }
+
     .detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
     .detail-tag {
       font-size: 12px; padding: 5px 10px; border-radius: 6px;
@@ -399,11 +440,11 @@
     .detail-footer-cta { margin-top: 28px; }
 
     @media (max-width: 820px) {
-      .hero, .summary-card, .grid-2, .comp-grid, .pillars, .case-block { grid-template-columns: 1fr; }
+      .hero, .summary-card, .grid-2, .comp-grid, .pillars, .case-block, .gallery-item { grid-template-columns: 1fr; }
+      .case-block.reverse .case-text, .gallery-item.reverse .gallery-text { order: 0; }
       .pipeline-panel { grid-template-columns: 1fr; justify-items: center; }
       .pipe-step { width: 100%; }
       .pipe-arrow { transform: rotate(90deg); }
-      .case-block.reverse .case-text { order: 0; }
       .nav-links { display: none; }
       .detail-frame {
         --frame-scale: 0.65;
@@ -612,10 +653,10 @@
       <div class="grid-2">
         <article class="media-card">
           <div class="thumb">
-            <img src="assets/project-lnf.png" alt="Sistem Informasi Lost and Found di PT Kereta Commuter Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/lnf-dashboard.png" alt="Sistem Informasi Lost and Found di PT Kereta Commuter Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <div class="thumb-placeholder" style="display:none;">
               <strong>Sistem Informasi Lost &amp; Found</strong>
-              <span>Simpan gambar di assets/project-lnf.png</span>
+              <span>Simpan gambar di assets/lnf-dashboard.png</span>
             </div>
           </div>
           <div class="media-body">
@@ -697,7 +738,7 @@
     </div>
   </footer>
 
-  <!-- Halaman Detail Dashboard / Project (muncul saat klik Portofolio Details / Project Details) -->
+  <!-- Halaman Detail Dashboard / Project -->
   <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="detail-topbar">
       <div class="detail-topbar-inner">
@@ -716,15 +757,17 @@
     </div>
 
     <div class="detail-wrap">
-      <div id="detailFrameWrap" class="detail-frame">
-        <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
-      </div>
-
+      <!-- Video Demo di paling atas -->
       <div id="detailVideoBox" class="detail-video-box">
         <video id="detailVideo" controls preload="metadata" playsinline></video>
         <div id="detailVideoNote" class="video-note">
           Simpan file demo di folder <code>assets/</code> lalu isi <code>videoUrl</code> pada <code>CASE_STUDIES</code>.
         </div>
+      </div>
+
+      <!-- Embed Power BI -->
+      <div id="detailFrameWrap" class="detail-frame">
+        <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
       </div>
 
       <div id="detailPlaceholder" class="detail-placeholder">
@@ -782,6 +825,12 @@
         <div class="case-media">
           <img id="detailImg3" src="assets/dashboard_1.png" alt="Business Value" onerror="this.style.display='none';" />
         </div>
+      </div>
+
+      <!-- Galeri semua tampilan modul Lost & Found di samping keterangan -->
+      <div id="detailGallerySection" class="gallery-section" style="display:none;">
+        <h3 class="gallery-title">Tampilan Modul &amp; Detail Fitur Web Lost &amp; Found</h3>
+        <div id="detailGalleryList" class="gallery-list"></div>
       </div>
 
       <div id="detailTags" class="detail-tags"></div>
@@ -843,15 +892,47 @@
         title: 'Sistem Informasi Lost & Found — PT Kereta Commuter Indonesia',
         embedUrl: '',
         videoUrl: 'assets/lost-and-found-demo.mp4',
-        posterUrl: 'assets/project-lnf.png',
+        posterUrl: 'assets/lnf-dashboard.png',
         fitFull: false,
         heading1: 'System Overview',
         overview: 'Sistem informasi berbasis web untuk mendigitalisasi pencatatan barang hilang dan ditemukan, verifikasi penyerahan, serta pelacakan status klaim penumpang di PT Kereta Commuter Indonesia.',
         heading2: 'Key Features & UAT',
-        focus: '✓ Pencatatan Barang & Bukti Foto · ✓ Role-Based Access Control (RBAC) · ✓ Pelacakan Status Klaim · ✓ Pengujian UAT Petugas',
+        focus: '✓ Analytics Overview & Filter Tanggal · ✓ Pencatatan Lost & Found · ✓ Alur Pengembalian · ✓ Manajemen Petugas & Aktivasi Akun',
         value: 'Mengurangi ketergantungan pada arsip kertas, mempercepat pencarian data barang, dan meningkatkan akuntabilitas layanan Passenger Service.',
-        img: 'assets/project-lnf.png',
-        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI']
+        img: 'assets/lnf-dashboard.png',
+        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI'],
+        gallery: [
+          {
+            title: '01 · Dashboard Analytics Overview',
+            img: 'assets/lnf-dashboard.png',
+            desc: 'Menampilkan ringkasan KPI Total Laporan Lost, Total Laporan Found, Success Rate pengembalian, barang yang perlu dikirim ke gudang (>7 hari), donut chart Status Penyelesaian (Closed, Destroyed, Donated), tren bulanan Lost & Found, serta filter rentang tanggal.'
+          },
+          {
+            title: '02 · Laporan Kehilangan Barang (Lost)',
+            img: 'assets/lnf-lost.png',
+            desc: 'Mengelola data laporan kehilangan penumpang lengkap dengan nomor pelaporan per stasiun, identitas penumpang, nomor tiket, status (MATCHED / CLOSED), filter status & tanggal, ekspor PDF, serta aksi cepat (PDF, WhatsApp, pencocokan, edit, hapus).'
+          },
+          {
+            title: '03 · Laporan Temuan Barang (Found)',
+            img: 'assets/lnf-found.png',
+            desc: 'Mencatat barang temuan di stasiun/kereta beserta foto barang, kategori (Barang / Barang Berharga), lokasi stasiun, petugas pencatat, info penyelesaian, status pelacakan, filter, dan cetak PDF.'
+          },
+          {
+            title: '04 · Pengembalian Barang',
+            img: 'assets/lnf-return.png',
+            desc: 'Merekam proses serah terima barang ke pemilik dengan data pelaporan dan pengambilan, waktu proses (tanggal lapor & ambil), dokumentasi foto serah terima, filter tanggal, serta ekspor bukti PDF.'
+          },
+          {
+            title: '05 · Data Petugas Passenger Service',
+            img: 'assets/lnf-employees.png',
+            desc: 'Menampilkan daftar akun petugas aktif beserta foto/inisial, NIP/ID, wilayah penugasan, email, status aktif, serta kontrol penonaktifan akun.'
+          },
+          {
+            title: '06 · Permintaan Aktivasi Akun',
+            img: 'assets/lnf-approvals.png',
+            desc: 'Menyediakan antrean verifikasi pendaftaran pengguna baru lengkap dengan tanggal pengajuan, status menunggu, badge jumlah permintaan, dan tombol Setujui atau Tolak.'
+          }
+        ]
       }
     };
 
@@ -861,6 +942,8 @@
     const videoEl = document.getElementById('detailVideo');
     const placeholder = document.getElementById('detailPlaceholder');
     const frame = document.getElementById('detailFrame');
+    const gallerySection = document.getElementById('detailGallerySection');
+    const galleryList = document.getElementById('detailGalleryList');
 
     function openCaseStudy(key) {
       const data = CASE_STUDIES[key];
@@ -882,6 +965,24 @@
       });
       const tagsEl = document.getElementById('detailTags');
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
+
+      if (Array.isArray(data.gallery) && data.gallery.length > 0) {
+        galleryList.innerHTML = data.gallery.map((item, idx) => `
+          <article class="gallery-item ${idx % 2 === 1 ? 'reverse' : ''}">
+            <div class="gallery-media">
+              <img src="${item.img}" alt="${item.title}" onerror="this.style.display='none';" />
+            </div>
+            <div class="gallery-text">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+            </div>
+          </article>
+        `).join('');
+        gallerySection.style.display = '';
+      } else {
+        galleryList.innerHTML = '';
+        gallerySection.style.display = 'none';
+      }
 
       frame.src = '';
       frameWrap.style.display = 'none';
