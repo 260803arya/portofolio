@@ -139,14 +139,15 @@
     .btn-sm { padding: 7px 12px; font-size: 12px; border-radius: 7px; }
 
     /* Competencies */
-    .comp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .comp-box {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 16px;
+      border-radius: 12px; padding: 22px 24px;
     }
-    .comp-box h3 { margin: 0 0 12px; font-size: 13px; color: #fcd34d; text-transform: uppercase; }
-    .skill-row { margin-bottom: 10px; font-size: 13px; }
-    .bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 4px; }
+    .comp-box h3 { margin: 0 0 16px; font-size: 13px; color: #fcd34d; text-transform: uppercase; letter-spacing: 0.08em; }
+    .skill-row { margin-bottom: 14px; font-size: 14px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
     .bar > i { display: block; height: 100%; background: var(--accent); }
 
     /* CTA Footer */
