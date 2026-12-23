@@ -185,6 +185,7 @@
     .dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
     .detail-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 64px; }
     .detail-frame {
+      --frame-scale: 0.52;
       background: #fff;
       border-radius: 12px;
       overflow: hidden;
@@ -194,14 +195,19 @@
       position: relative;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
+    .detail-frame.fit-full {
+      --frame-scale: 0.39;
+      height: 680px;
+      background: #0d1017;
+    }
     .detail-frame iframe {
       position: absolute;
       top: 0;
       left: 0;
-      width: 192.31%;
-      height: 192.31%;
+      width: calc(100% / var(--frame-scale));
+      height: calc(100% / var(--frame-scale));
       border: 0;
-      transform: scale(0.52);
+      transform: scale(var(--frame-scale));
       transform-origin: 0 0;
     }
     .detail-kicker {
@@ -246,12 +252,12 @@
       .case-block.reverse .case-text { order: 0; }
       .nav-links { display: none; }
       .detail-frame {
+        --frame-scale: 0.65;
         height: 410px;
       }
-      .detail-frame iframe {
-        width: 153.85%;
-        height: 153.85%;
-        transform: scale(0.65);
+      .detail-frame.fit-full {
+        --frame-scale: 0.48;
+        height: 460px;
       }
     }
   </style>
@@ -484,7 +490,7 @@
     </div>
 
     <div class="detail-wrap">
-      <div class="detail-frame">
+      <div id="detailFrameWrap" class="detail-frame">
         <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
       </div>
 
@@ -553,6 +559,7 @@
       ecommerce: {
         title: 'Dataset Marketing Insights for E-Commerce Company',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiMzlhNTlkMjgtY2Q3My00NjQ5LTlmZjgtYjM5NGY4NmY2MDU2IiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
+        fitFull: false,
         overview: 'Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, serta profil pelanggan dalam 6 halaman interaktif.',
         focus: '✓ Total Omzet · ✓ Total Marketing Spend · ✓ Kuantitas · ✓ Efektivitas Kupon · ✓ Pajak per Kategori · ✓ Profil Pelanggan',
         value: 'Membantu tim pemasaran memantau pencapaian target, mengevaluasi efisiensi biaya promosi, dan menentukan fokus kategori produk.',
@@ -561,7 +568,8 @@
       },
       stock: {
         title: 'Indonesia Stock Market',
-        embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNWE2M2RhOGQtYjgyOC00MmY1LWI0Y2MtMzIwMzA0ZWYyMzkzIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
+        embedUrl: '', // Tempel URL Publish to web Power BI Service di sini jika sudah tersedia
+        fitFull: true,
         overview: 'Dashboard eksplorasi pasar saham Indonesia untuk memantau pergerakan harga emiten, tren historis, dan ringkasan aktivitas perdagangan berbasis dataset CSV/menit.',
         focus: '✓ Pencarian Ticker Emiten · ✓ Tren Harga & Volatilitas · ✓ Perbandingan Periode · ✓ Ringkasan Volume',
         value: 'Membantu pembaca menyaring emiten, memahami dinamika harga secara visual, dan menelusuri data mentah di folder proyek GitHub.',
@@ -571,6 +579,7 @@
     };
 
     const overlay = document.getElementById('detailOverlay');
+    const frameWrap = document.getElementById('detailFrameWrap');
     const frame = document.getElementById('detailFrame');
 
     function openCaseStudy(key) {
@@ -592,6 +601,7 @@
       const tagsEl = document.getElementById('detailTags');
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
 
+      frameWrap.classList.toggle('fit-full', Boolean(data.fitFull));
       frame.title = data.title;
       frame.src = data.embedUrl;
       overlay.classList.add('open');
@@ -601,6 +611,7 @@
 
     function closeCaseStudy() {
       frame.src = '';
+      frameWrap.classList.remove('fit-full');
       overlay.classList.remove('open');
       document.body.style.overflow = '';
     }
