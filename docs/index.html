@@ -126,7 +126,7 @@
       border-bottom: 1px solid var(--border); overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
-    .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .thumb img, .thumb object { width: 100%; height: 100%; object-fit: contain; display: block; border: 0; }
     .media-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
@@ -447,7 +447,9 @@
       <h2 class="sec-title">Education &amp; Certifications</h2>
       <div class="grid-2">
         <article class="media-card">
-          <div class="thumb"><img src="assets/edu-biu.png" alt="Universitas Bina Insani" onerror="this.style.display='none';" /></div>
+          <div class="thumb">
+            <img src="assets/logobiu.jpg" alt="Logo Universitas Bina Insani" onerror="this.style.display='none';this.parentElement.textContent='Logo BIU';" />
+          </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Degree</span></div>
             <h3>S1 Sistem Informasi — Universitas Bina Insani</h3>
@@ -455,11 +457,15 @@
           </div>
         </article>
         <article class="media-card">
-          <div class="thumb"><img src="assets/cert-1.png" alt="TOEFL Score 500" onerror="this.style.display='none';" /></div>
+          <div class="thumb">
+            <object data="assets/TOEFL.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" aria-label="Sertifikat TOEFL">
+              <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer">Buka Sertifikat TOEFL (PDF)</a>
+            </object>
+          </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Certificate</span></div>
             <h3>TOEFL — Skor 500</h3>
-            <p>Diperoleh Juni 2026. Ganti atau tambah kartu sertifikat lainnya sesuai kebutuhan.</p>
+            <p>Diperoleh Juni 2026. <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer" style="color:#fcd34d;text-decoration:underline;">Lihat PDF penuh</a></p>
           </div>
         </article>
       </div>
