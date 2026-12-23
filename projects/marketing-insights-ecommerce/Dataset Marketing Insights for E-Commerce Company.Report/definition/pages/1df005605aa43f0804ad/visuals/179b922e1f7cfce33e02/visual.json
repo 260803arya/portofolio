@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "179b922e1f7cfce33e02",
+  "position": {
+    "x": 813.03874436757735,
+    "y": 489.8815725556542,
+    "z": 1000,
+    "height": 514.58148377694772,
+    "width": 444.59840198328277,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Discount_Coupon"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "Discount_Coupon.Product_Category",
+              "nativeQueryRef": "Product_Category"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "GSTDetails"
+                        }
+                      },
+                      "Property": "GST"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(GSTDetails.GST)",
+              "nativeQueryRef": "Sum of GST"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GSTDetails"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "GSTDetails.Product_Category",
+              "nativeQueryRef": "Product_Category1"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

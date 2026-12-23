@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "a5f9e35af27a056b38f8",
+  "position": {
+    "x": 30,
+    "y": 434,
+    "z": 2000,
+    "height": 624,
+    "width": 692,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GSTDetails"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "GSTDetails.Product_Category",
+              "nativeQueryRef": "Product_Category"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "GSTDetails"
+                        }
+                      },
+                      "Property": "GST"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(GSTDetails.GST)",
+              "nativeQueryRef": "Average of GST"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "GSTDetails"
+                      }
+                    },
+                    "Property": "GST"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

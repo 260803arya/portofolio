@@ -1,0 +1,85 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "af4411712157519323e3",
+  "position": {
+    "x": 883.02182616124219,
+    "y": 39.108192767048024,
+    "z": 0,
+    "height": 391.08192767048024,
+    "width": 539.28139499824113,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Discount_Coupon"
+                    }
+                  },
+                  "Property": "Coupon_Code"
+                }
+              },
+              "queryRef": "Discount_Coupon.Coupon_Code",
+              "nativeQueryRef": "Coupon_Code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Discount_Coupon"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "Discount_Coupon.Product_Category",
+              "nativeQueryRef": "Product_Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Discount_Coupon"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Discount_Coupon.Month",
+              "nativeQueryRef": "Month"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Discount_Coupon"
+                        }
+                      },
+                      "Property": "Discount_pct"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Discount_Coupon.Discount_pct)",
+              "nativeQueryRef": "Sum of Discount_pct"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

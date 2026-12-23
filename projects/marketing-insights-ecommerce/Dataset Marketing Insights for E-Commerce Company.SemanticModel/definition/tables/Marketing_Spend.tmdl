@@ -1,0 +1,59 @@
+table Marketing_Spend
+	lineageTag: 58ee29ca-bc98-470f-88df-ddd8de6e16cb
+
+	measure 'Total Marketing Spend' = SUM(Marketing_Spend[Online_Spend]) + SUM(Marketing_Spend[Offline_Spend])
+		lineageTag: 49086209-7f8b-4b20-9259-f9e43ec5c141
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 41ac50fb-6b9f-42e5-8fa8-607c2eb05b0d
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: d240ca54-0eaa-4224-957c-55cab25358c4
+			defaultHierarchy: LocalDateTable_6fd82f85-6556-4e91-8e00-2ce2ebd1a103.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Offline_Spend
+		dataType: double
+		lineageTag: e784885e-2140-4ebd-92d7-5921f9701e9f
+		summarizeBy: sum
+		sourceColumn: Offline_Spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Online_Spend
+		dataType: double
+		lineageTag: 464a560b-26d0-475f-bb5b-407fe7e7607e
+		summarizeBy: sum
+		sourceColumn: Online_Spend
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Marketing_Spend = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Acer\Downloads\archive (2)\Marketing_Spend.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type date}}, "en-US"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"Offline_Spend", type number}, {"Online_Spend", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

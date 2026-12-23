@@ -1,0 +1,22 @@
+relationship AutoDetected_f7751096-bb84-46a0-97f5-7b0097025bd0
+	fromColumn: Discount_Coupon.Product_Category
+	toColumn: GSTDetails.Product_Category
+
+relationship AutoDetected_2b859db6-d41b-4355-bce0-d09d04c012a9
+	fromColumn: Online_Sales.Product_Category
+	toColumn: GSTDetails.Product_Category
+
+relationship AutoDetected_e225c907-3241-4ea0-88c9-262bb2a3c6e1
+	fromColumn: Online_Sales.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship d240ca54-0eaa-4224-957c-55cab25358c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Marketing_Spend.Date
+	toColumn: LocalDateTable_6fd82f85-6556-4e91-8e00-2ce2ebd1a103.Date
+
+relationship 79d791cb-2189-4c90-abd1-555f013d6305
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Online_Sales.Transaction_Date
+	toColumn: LocalDateTable_6d47d61e-28b2-4102-a156-749ec0749385.Date
+

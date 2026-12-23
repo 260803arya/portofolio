@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Insights Dashboard | Arya Fadila</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #0b0d10;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: #0e1116;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 13px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+    .back-link {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .back-link:hover { color: #ffffff; }
+    .container {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 16px 40px;
+    }
+    .header-info {
+      margin-bottom: 18px;
+    }
+    .header-info h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .header-info p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 14px;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: #161b22;
+      color: #d1d5db;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: #21262d;
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      background: #22c55e;
+      color: #0b0d10;
+      border-color: #22c55e;
+      font-weight: 600;
+    }
+    .frame-card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .frame-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #11151c;
+      color: #9ca3af;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .footer-bar a {
+      color: #22c55e;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .footer-bar a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>ARYA FADILA</span>
+    </div>
+    <a class="back-link" href="https://github.com/260803arya/portofolio">← Kembali ke Repository</a>
+  </header>
+
+  <main class="container">
+    <div class="header-info">
+      <h1>Marketing Insights for E-Commerce Company (Power BI)</h1>
+      <p>Pilih tab di bawah untuk melihat 6 halaman laporan dashboard.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="gantiHalaman('assets/page-1.png', '1 dari 6 — Performa Penjualan', this)">Performa Penjualan</button>
+      <button class="tab-btn" onclick="gantiHalaman('assets/page-2.png', '2 dari 6 — Visual Profile Pelanggan', this)">Visual Profile Pelanggan</button>
+      <button class="tab-btn" onclick="gantiHalaman('assets/page-3.png', '3 dari 6 — Biaya Pemasaran', this)">Biaya Pemasaran</button>
+      <button class="tab-btn" onclick="gantiHalaman('assets/page-4.png', '4 dari 6 — Efektivitas Kupon', this)">Efektivitas Kupon</button>
+      <button class="tab-btn" onclick="gantiHalaman('assets/page-5.png', '5 dari 6 — Pajak Per Kategori', this)">Pajak Per Kategori</button>
+      <button class="tab-btn" onclick="gantiHalaman('assets/page-6.png', '6 dari 6 — Produk dan Pelanggan', this)">Produk dan Pelanggan</button>
+    </div>
+
+    <section class="frame-card">
+      <img id="dashboard-img" src="assets/page-1.png" alt="Preview Dashboard Power BI" />
+      <div class="footer-bar">
+        <span id="page-indicator">1 dari 6 — Performa Penjualan</span>
+        <a href="https://github.com/260803arya/portofolio" target="_blank">Lihat File Proyek (.pbip) di GitHub →</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function gantiHalaman(src, label, btn) {
+      document.getElementById('dashboard-img').src = src;
+      document.getElementById('page-indicator').textContent = label;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

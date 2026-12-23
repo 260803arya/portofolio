@@ -1,0 +1,121 @@
+table Online_Sales
+	lineageTag: 883efca0-353d-4b67-b9e3-a5af40bba87c
+
+	measure 'Total Omzet' = SUMX(Online_Sales, Online_Sales[Quantity] * Online_Sales[Avg_Price])
+		formatString: 0.00
+		lineageTag: 179f313c-f758-4c9e-b4cb-47044395929b
+
+	measure 'Total Coupon Transactions' = COUNTROWS(Online_Sales)
+		formatString: 0
+		lineageTag: 4cac8d7d-f01e-4423-8782-73c1795d20e9
+
+	column CustomerID
+		dataType: string
+		lineageTag: 46d9bec1-ac75-4c4f-82a4-f4a67a1882f2
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transaction_ID
+		dataType: string
+		lineageTag: 6230e0d7-a081-41ed-94dc-23d6ef2b154d
+		summarizeBy: none
+		sourceColumn: Transaction_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transaction_Date
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 03074df2-974a-4caf-9b4e-f36bf96132dd
+		summarizeBy: none
+		sourceColumn: Transaction_Date
+
+		variation Variation
+			isDefault
+			relationship: 79d791cb-2189-4c90-abd1-555f013d6305
+			defaultHierarchy: LocalDateTable_6d47d61e-28b2-4102-a156-749ec0749385.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Product_SKU
+		dataType: string
+		lineageTag: 9351df04-219e-44d5-a1ee-16a165df2ac3
+		summarizeBy: none
+		sourceColumn: Product_SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Description
+		dataType: string
+		lineageTag: d315bee7-9c3f-4b0f-abc5-b85a45ed4597
+		summarizeBy: none
+		sourceColumn: Product_Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Category
+		dataType: string
+		lineageTag: f68c0aa1-894b-4b2e-b79d-87b8b2776612
+		summarizeBy: none
+		sourceColumn: Product_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 14fafefa-e5d1-4495-a201-de5fa5504e3b
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avg_Price
+		dataType: double
+		lineageTag: 348dfccb-7471-4b58-aae2-e75aa8f67a7e
+		summarizeBy: sum
+		sourceColumn: Avg_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Delivery_Charges
+		dataType: double
+		lineageTag: 37cabd52-5414-42fa-b8c7-a9a598f5e5fb
+		summarizeBy: sum
+		sourceColumn: Delivery_Charges
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Coupon_Status
+		dataType: string
+		lineageTag: 56eb990d-d249-48db-b3ab-0a1a07d195b8
+		summarizeBy: none
+		sourceColumn: Coupon_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Online_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Acer\Downloads\archive (2)\Online_Sales.csv"),[Delimiter=",", Columns=10, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Promoted Headers", {{"Transaction_Date", type date}}, "en-US"),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Changed Type with Locale",{{"Transaction_Date", type date}, {"Quantity", Int64.Type}, {"Avg_Price", type number}, {"Delivery_Charges", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

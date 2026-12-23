@@ -1,0 +1,48 @@
+table Discount_Coupon
+	lineageTag: f1c508ae-2652-49b2-8aae-079e898c8d67
+
+	column Month
+		dataType: string
+		lineageTag: 7b1fcd8f-f323-498b-8d03-77cd539a20ce
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product_Category
+		dataType: string
+		lineageTag: 05706bdb-d7a5-4e00-9ecd-4d77bcb50307
+		summarizeBy: none
+		sourceColumn: Product_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Coupon_Code
+		dataType: string
+		lineageTag: 769ada15-0341-4616-8c85-6a8249b6f136
+		summarizeBy: none
+		sourceColumn: Coupon_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Discount_pct
+		dataType: int64
+		formatString: 0
+		lineageTag: bf2733d7-b7d0-4d12-9a1b-7d59860f3b90
+		summarizeBy: sum
+		sourceColumn: Discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Discount_Coupon = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Acer\Downloads\archive (2)\Discount_Coupon.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Month", type text}, {"Product_Category", type text}, {"Coupon_Code", type text}, {"Discount_pct", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

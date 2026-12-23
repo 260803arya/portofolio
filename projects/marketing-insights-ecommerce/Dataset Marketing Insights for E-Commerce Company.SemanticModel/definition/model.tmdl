@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Discount_Coupon","Marketing_Spend","Online_Sales","GSTDetails","Customers"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Discount_Coupon
+ref table Marketing_Spend
+ref table Online_Sales
+ref table GSTDetails
+ref table Customers
+ref table DateTableTemplate_a4309502-b8d5-4601-848d-5d5e1dc4e705
+ref table LocalDateTable_6fd82f85-6556-4e91-8e00-2ce2ebd1a103
+ref table LocalDateTable_6d47d61e-28b2-4102-a156-749ec0749385
+
+ref cultureInfo en-US
+

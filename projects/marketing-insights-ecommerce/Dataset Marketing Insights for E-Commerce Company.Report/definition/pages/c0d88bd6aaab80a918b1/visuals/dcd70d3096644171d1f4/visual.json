@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "dcd70d3096644171d1f4",
+  "position": {
+    "x": 30,
+    "y": 26,
+    "z": 0,
+    "height": 368,
+    "width": 692,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "GSTDetails"
+                        }
+                      },
+                      "Property": "GST"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(GSTDetails.GST)",
+              "nativeQueryRef": "Average of GST"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "GSTDetails"
+                      }
+                    },
+                    "Property": "GST"
+                  }
+                },
+                "Function": 1
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

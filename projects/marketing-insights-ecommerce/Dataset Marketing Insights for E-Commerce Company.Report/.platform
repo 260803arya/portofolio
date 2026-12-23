@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Dataset Marketing Insights for E-Commerce Company"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "bce89909-273d-4712-b558-719af18ad65b"
+  }
+}

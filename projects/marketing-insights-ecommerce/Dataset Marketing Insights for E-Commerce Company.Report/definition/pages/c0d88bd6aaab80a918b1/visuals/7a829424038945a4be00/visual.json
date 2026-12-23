@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7a829424038945a4be00",
+  "position": {
+    "x": 738,
+    "y": 26,
+    "z": 1000,
+    "height": 630,
+    "width": 1152,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GSTDetails"
+                    }
+                  },
+                  "Property": "Product_Category"
+                }
+              },
+              "queryRef": "GSTDetails.Product_Category",
+              "nativeQueryRef": "Product_Category",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Online_Sales"
+                    }
+                  },
+                  "Property": "Total Omzet"
+                }
+              },
+              "queryRef": "Online_Sales.Total Omzet",
+              "nativeQueryRef": "Total Omzet"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "GSTDetails"
+                        }
+                      },
+                      "Property": "GST"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(GSTDetails.GST)",
+              "nativeQueryRef": "Average of GST"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Online_Sales"
+                  }
+                },
+                "Property": "Total Omzet"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

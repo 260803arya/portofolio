@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Dataset Marketing Insights for E-Commerce Company"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ff7a2e74-2a0f-4680-80e4-4ef3fab9a22c"
+  }
+}

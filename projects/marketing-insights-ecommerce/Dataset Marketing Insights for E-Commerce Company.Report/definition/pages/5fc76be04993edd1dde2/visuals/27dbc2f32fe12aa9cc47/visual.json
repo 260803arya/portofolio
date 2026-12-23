@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "27dbc2f32fe12aa9cc47",
+  "position": {
+    "x": 39.108192767048024,
+    "y": 20.583259351077906,
+    "z": 0,
+    "height": 366.38201644918672,
+    "width": 467.23998726946849,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Marketing_Spend"
+                        }
+                      },
+                      "Property": "Offline_Spend"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Min(Marketing_Spend.Offline_Spend)",
+              "nativeQueryRef": "Sum of Offline_Spend"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Marketing_Spend"
+                      }
+                    },
+                    "Property": "Offline_Spend"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
