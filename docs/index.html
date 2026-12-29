@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -156,20 +156,52 @@
     }
     .exp-item {
       position: relative;
-      background: transparent;
-      border: 0;
-      padding: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
     }
     .exp-item::before {
       content: "";
       position: absolute;
       left: -34px;
-      top: 4px;
+      top: 24px;
       width: 18px;
       height: 18px;
       border-radius: 999px;
       border: 2px solid var(--accent);
       background: var(--bg);
+    }
+    .exp-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .company-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 6px;
+    }
+    .company-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .company-fallback {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fcd34d;
+      text-align: center;
+      line-height: 1.15;
     }
     .exp-meta {
       font-size: 12px;
@@ -177,7 +209,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #2dd4bf;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     .exp-role {
       font-weight: 700;
@@ -188,16 +220,20 @@
     .exp-company {
       font-size: 14px;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .exp-item ul {
-      margin: 12px 0 0;
+      margin: 14px 0 0;
       padding-left: 18px;
       color: #cbd5e1;
       font-size: 14px;
     }
     .exp-item li {
       margin-bottom: 6px;
+    }
+    .exp-item li strong {
+      color: #fcd34d;
+      font-weight: 600;
     }
 
     /* 2-col grids */
@@ -240,17 +276,67 @@
       gap: 6px; color: var(--muted); font-size: 12px; padding: 16px; text-align: center;
     }
 
-    /* Competencies */
+    /* Competencies (No charts, visual logos + numbered proficiency descriptions) */
     .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
     .comp-box {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 12px; padding: 22px 24px;
+      display: grid; gap: 16px; align-content: start;
     }
-    .comp-box h3 { margin: 0 0 16px; font-size: 13px; color: #fcd34d; text-transform: uppercase; letter-spacing: 0.08em; }
-    .skill-row { margin-bottom: 14px; font-size: 14px; }
-    .skill-row:last-child { margin-bottom: 0; }
-    .bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .bar > i { display: block; height: 100%; background: var(--accent); }
+    .comp-box h3 { margin: 0; font-size: 13px; color: #fcd34d; text-transform: uppercase; letter-spacing: 0.08em; }
+    .tool-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .tool-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .tool-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tool-logo svg { width: 18px; height: 18px; display: block; }
+    .tool-level {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .tool-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+    .tool-list li { margin-bottom: 3px; }
+    .tool-list li:last-child { margin-bottom: 0; }
+
+    /* Education link */
+    .edu-link {
+      color: #2dd4bf;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .edu-link:hover { color: #fcd34d; }
 
     /* CTA Footer */
     .cta-box {
@@ -336,16 +422,9 @@
     .detail-video-box.show { display: block; }
     .detail-video-box video {
       width: 100%;
-      max-height: 620px;
+      max-height: 680px;
       display: block;
       background: #05070b;
-    }
-    .video-note {
-      padding: 12px 16px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--muted);
     }
     .detail-placeholder {
       height: 260px;
@@ -397,7 +476,7 @@
     }
     .case-media:hover img { transform: scale(1.05); }
 
-    /* Gallery modul Lost & Found di bawah detail utama */
+    /* Gallery section */
     .gallery-section { margin-top: 30px; }
     .gallery-title {
       margin: 0 0 14px;
@@ -443,6 +522,12 @@
       background: var(--surface); border: 1px solid var(--border); color: #d1d5db;
     }
     .detail-footer-cta { margin-top: 28px; }
+
+    /* Video-only mode for Lost & Found overview */
+    .detail-wrap.video-only .case-block,
+    .detail-wrap.video-only .gallery-section {
+      display: none;
+    }
 
     @media (max-width: 820px) {
       .hero, .summary-card, .grid-2, .comp-grid, .pillars, .case-block, .gallery-item { grid-template-columns: 1fr; }
@@ -490,20 +575,20 @@
   <main id="top" class="container">
     <section class="hero" style="border-top:0;">
       <div>
-        <div class="pill">Data Analyst · Data Insight · Information Systems</div>
+        <div class="pill">Data Analyst · Data Insights · Information Systems</div>
         <h1>Data Insights, Smarter Operations.</h1>
         <p class="lead">
-          Saya Arya Fadila, profesional yang berfokus pada analisis data, pengembangan dashboard interaktif, dan pelaporan bisnis untuk membantu menghasilkan insight yang relevan dan mendukung pengambilan keputusan.
+          I am Arya Fadila, a data-focused professional specializing in analytics, interactive dashboard development, and business reporting to deliver actionable insights and support decision-making.
         </p>
         <div class="btn-row">
-          <a class="btn btn-amber" href="#portfolio">View Portofolio</a>
-          <a class="btn" href="assets/CV Arya Fadila.pdf" download="CV Arya Fadila.pdf">Download CV</a>
+          <a class="btn btn-amber" href="#portfolio">View Portfolio</a>
+          <a class="btn" href="assets/CV-Arya-Fadila.pdf" download="CV-Arya-Fadila.pdf">Download CV</a>
         </div>
       </div>
       <div class="hero-panel">
         <div class="kpi-grid">
           <div class="kpi"><strong>Data Analyst</strong><span>Explore, Transform, Insight</span></div>
-          <div class="kpi"><strong>Power BI</strong><span>Dashboard &amp; Reporting</span></div>
+          <div class="kpi"><strong>Power BI</strong><span>Dashboards &amp; Reporting</span></div>
           <div class="kpi"><strong>SQL &amp; Python</strong><span>ETL &amp; Analysis</span></div>
           <div class="kpi"><strong>Data Cleansing</strong><span>Detect, Repair, &amp; Remove Corrupted Data</span></div>
         </div>
@@ -544,18 +629,16 @@
       <h2 class="sec-title">Professional Summary</h2>
       <div class="summary-card">
         <div class="avatar-box">
-          <img src="assets/Foto Arya Fadila.jpg" alt="Arya Fadila" onerror="this.style.display='none';this.parentElement.textContent='Foto Profil';" />
+          <img src="assets/Foto Arya Fadila.jpg" alt="Arya Fadila" onerror="this.style.display='none';this.parentElement.textContent='Profile Photo';" />
         </div>
         <div>
           <p style="margin:0;color:#d1d5db;">
-            Saya Arya Fadila, lulusan S1 Sistem Informasi di Universitas Bina Insani dengan
-            pengalaman kerja operasional di PT KAI Wisata dan industri manufaktur. Fokus pada
-            visualisasi data interaktif, pemodelan SQL, dan perancangan sistem informasi.
+            I am Arya Fadila, a Bachelor's graduate in Information Systems from Bina Insani University with operational experience in rail hospitality and manufacturing. My core strengths lie in interactive data visualization, SQL modeling, and web-based information systems.
           </p>
           <div class="pillars">
-            <div class="pillar"><strong>Power BI</strong>Dashboard KPI, Slicer, dan DAX.</div>
-            <div class="pillar"><strong>SQL</strong>Ekstraksi, Join, dan Agregasi data.</div>
-            <div class="pillar"><strong>Web Systems</strong>Laravel v12, UAT, dan Dokumentasi.</div>
+            <div class="pillar"><strong>Power BI</strong>KPI dashboards, slicers, and DAX measures.</div>
+            <div class="pillar"><strong>SQL</strong>Data extraction, joins, and aggregations.</div>
+            <div class="pillar"><strong>Web Systems</strong>Laravel v12, UAT, and documentation.</div>
           </div>
         </div>
       </div>
@@ -565,38 +648,61 @@
       <h2 class="sec-title">Professional Experience</h2>
       <div class="exp-timeline">
         <article class="exp-item">
-          <div class="exp-meta">SEP 2025 – NOW</div>
-          <div class="exp-role">Announcer</div>
-          <div class="exp-company">PT KAI Wisata · Jakarta, Indonesia</div>
+          <div class="exp-header">
+            <div class="company-logo">
+              <img src="assets/logo-kai-wisata.png" alt="PT KAI Wisata logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <span class="company-fallback" style="display:none;">KAI<br/>WISATA</span>
+            </div>
+            <div>
+              <div class="exp-meta">SEP 2025 – PRESENT</div>
+              <div class="exp-role">Announcer</div>
+              <div class="exp-company">PT KAI Wisata · Jakarta, Indonesia</div>
+            </div>
+          </div>
           <ul>
-            <li>Menyampaikan pengumuman kedatangan, keberangkatan, dan posisi kereta secara real-time kepada penumpang serta staf stasiun.</li>
-            <li>Mengomunikasikan gangguan layanan, keterlambatan, serta perubahan jalur atau peron dengan jelas dan tenang di bawah tekanan waktu.</li>
-            <li>Memberikan imbauan keselamatan penumpang di peron serta informasi fasilitas stasiun.</li>
-            <li>Menjaga akurasi, disiplin, dan profesionalisme pada peran publik yang krusial bagi keselamatan.</li>
+            <li>Delivered real-time arrival, departure, and train-position announcements to passengers and station teams.</li>
+            <li><strong>Operational Monitoring &amp; Reporting:</strong> Tracked service disruptions, delays, and platform changes to support accurate shift handovers and incident logs.</li>
+            <li>Communicated platform safety instructions and station facility information under tight time constraints.</li>
+            <li>Maintained strict accuracy, discipline, and accountability in a safety-critical public role.</li>
           </ul>
         </article>
 
         <article class="exp-item">
-          <div class="exp-meta">MEI 2022 – AGU 2025</div>
-          <div class="exp-role">Operator Machine</div>
-          <div class="exp-company">PT Cakrawala Sejahtera Insani · Jakarta, Indonesia</div>
+          <div class="exp-header">
+            <div class="company-logo">
+              <img src="assets/logo-cakrawala.png" alt="PT Cakrawala Sejahtera Insani logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <span class="company-fallback" style="display:none;">CSI<br/>PRINT</span>
+            </div>
+            <div>
+              <div class="exp-meta">MAY 2022 – AUG 2025</div>
+              <div class="exp-role">Machine Operator</div>
+              <div class="exp-company">PT Cakrawala Sejahtera Insani · Jakarta, Indonesia</div>
+            </div>
+          </div>
           <ul>
-            <li>Mengoperasikan dan memantau mesin cetak digital agar proses produksi berjalan lancar.</li>
-            <li>Melakukan perawatan mesin rutin serta menangani kendala teknis untuk menekan downtime.</li>
-            <li>Memastikan kualitas cetak memenuhi standar sebelum pengiriman.</li>
-            <li>Mengelola material produksi dan mencatat hasil output produksi.</li>
-            <li>Berkoordinasi dengan tim produksi untuk memenuhi target serta tenggat waktu.</li>
+            <li><strong>Daily Production Data &amp; Analysis:</strong> Recorded and analyzed daily print output, material usage, and technical anomalies to spot recurring bottlenecks.</li>
+            <li><strong>Downtime &amp; Monitoring Reports:</strong> Prepared shift monitoring summaries and preventive maintenance logs to reduce machine downtime.</li>
+            <li>Verified print quality against specifications prior to dispatch.</li>
+            <li>Coordinated with production teams to meet throughput targets and deadlines.</li>
           </ul>
         </article>
 
         <article class="exp-item">
-          <div class="exp-meta">JAN 2022 – MEI 2022</div>
-          <div class="exp-role">Quality Control</div>
-          <div class="exp-company">PT Citra Insan Mandiri · Jakarta, Indonesia</div>
+          <div class="exp-header">
+            <div class="company-logo">
+              <img src="assets/logo-citra.png" alt="PT Citra Insan Mandiri logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <span class="company-fallback" style="display:none;">CIM<br/>QC</span>
+            </div>
+            <div>
+              <div class="exp-meta">JAN 2022 – MAY 2022</div>
+              <div class="exp-role">Quality Control</div>
+              <div class="exp-company">PT Citra Insan Mandiri · Jakarta, Indonesia</div>
+            </div>
+          </div>
           <ul>
-            <li>Melaksanakan pengendalian mutu di pabrik manufaktur kemasan, mulai dari produksi hingga pengiriman ke pelanggan.</li>
-            <li>Memastikan seluruh produk memenuhi standar kualitas yang ditetapkan perusahaan.</li>
-            <li>Mendukung konsistensi mutu hasil selama proses produksi dan pengiriman.</li>
+            <li><strong>Defect Tracking &amp; Validation:</strong> Inspected packaging batches from production to delivery and logged defect counts for root-cause follow-up.</li>
+            <li>Ensured finished goods complied with company quality standards and customer specifications.</li>
+            <li>Supported consistent batch quality across manufacturing and dispatch workflows.</li>
           </ul>
         </article>
       </div>
@@ -612,14 +718,14 @@
           <div class="media-body">
             <div class="badge-row"><span class="badge">Power BI</span></div>
             <h3>Dataset Marketing Insights for E-Commerce Company</h3>
-            <p>Analisis performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, dan profil pelanggan.</p>
+            <p>Analysis of sales performance, revenue, marketing spend, coupon effectiveness, category tax, and customer segments.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('ecommerce')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18" />
                   <path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                <span>Portofolio Details</span>
+                <span>Portfolio Details</span>
               </button>
             </div>
           </div>
@@ -632,14 +738,14 @@
           <div class="media-body">
             <div class="badge-row"><span class="badge">Power BI</span><span class="badge">IDX Data</span><span class="badge">DAX</span></div>
             <h3>Indonesia Stock Market</h3>
-            <p>Pemantauan pergerakan harga emiten Bursa Efek Indonesia, tren historis, volume transaksi, dan perbandingan antar sektor.</p>
+            <p>Tracking Indonesia Stock Exchange ticker movements, historical trends, trading volume, and sector comparisons.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('stock')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18" />
                   <path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                <span>Portofolio Details</span>
+                <span>Portfolio Details</span>
               </button>
             </div>
           </div>
@@ -647,23 +753,23 @@
 
         <article class="media-card add-slot">
           <div class="thumb">
-            <img src="assets/dashboard_3.png" alt="Destinasi Wisata Pulau Jawa" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/dashboard_3.png" alt="Java Island Tourism Destinations" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <div class="thumb-placeholder" style="display:none;">
-              <strong>Destinasi Wisata Pulau Jawa</strong>
-              <span>Simpan gambar di assets/dashboard_3.png</span>
+              <strong>Java Island Tourism Destinations</strong>
+              <span>Save image at assets/dashboard_3.png</span>
             </div>
           </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Power BI</span><span class="badge">Tourism</span><span class="badge">Java</span></div>
-            <h3>Destinasi Wisata Pulau Jawa</h3>
-            <p>Analisis sebaran destinasi wisata, kategori atraksi, rating pengunjung, dan perbandingan antar provinsi di Pulau Jawa.</p>
+            <h3>Java Island Tourism Destinations</h3>
+            <p>Distribution analysis of tourism attractions, categories, visitor ratings, and provincial comparisons across Java.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('javaTourism')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M3 3v18h18" />
                   <path d="m19 9-5 5-4-4-3 3" />
                 </svg>
-                <span>Portofolio Details</span>
+                <span>Portfolio Details</span>
               </button>
             </div>
           </div>
@@ -676,16 +782,16 @@
       <div class="grid-2">
         <article class="media-card">
           <div class="thumb">
-            <img src="assets/lnf-dashboard.png" alt="Sistem Informasi Lost and Found di PT Kereta Commuter Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <img src="assets/lnf-dashboard.png" alt="Lost and Found Information System — PT Kereta Commuter Indonesia" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
             <div class="thumb-placeholder" style="display:none;">
-              <strong>Sistem Informasi Lost &amp; Found</strong>
-              <span>Simpan gambar di assets/lnf-dashboard.png</span>
+              <strong>Lost &amp; Found Information System</strong>
+              <span>Save image at assets/lnf-dashboard.png</span>
             </div>
           </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Laravel</span><span class="badge">MySQL</span><span class="badge">UAT</span></div>
-            <h3>Sistem Informasi Lost &amp; Found — PT Kereta Commuter Indonesia</h3>
-            <p>Aplikasi web pencatatan barang hilang/ditemukan, pelacakan status klaim, RBAC, dan pengujian UAT di stasiun.</p>
+            <h3>Lost &amp; Found Information System — PT Kereta Commuter Indonesia</h3>
+            <p>Web application for lost/found item logging, claim status tracking, RBAC, and station-level UAT validation.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('lostAndFound')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -704,17 +810,121 @@
       <div class="comp-grid">
         <div class="comp-box">
           <h3>Analysis &amp; BI</h3>
-          <div class="skill-row">Power BI &amp; DAX<div class="bar"><i style="width:92%"></i></div></div>
-          <div class="skill-row">Excel &amp; Power Query<div class="bar"><i style="width:90%"></i></div></div>
-          <div class="skill-row">SQL<div class="bar"><i style="width:86%"></i></div></div>
-          <div class="skill-row">Data Visualization<div class="bar"><i style="width:88%"></i></div></div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="11" width="4" height="10" rx="1" fill="#f59e0b" />
+                  <rect x="10" y="6" width="4" height="15" rx="1" fill="#fbbf24" />
+                  <rect x="17" y="3" width="4" height="18" rx="1" fill="#fef3c7" />
+                </svg>
+              </span>
+              <span>Power BI</span>
+              <span class="tool-level">Advanced</span>
+            </div>
+            <ol class="tool-list">
+              <li>Interactive data visualization &amp; KPI reporting</li>
+              <li>Database &amp; semantic model management</li>
+              <li>Data modeling &amp; DAX calculations</li>
+            </ol>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="#2dd4bf" stroke-width="2" />
+                  <path d="M3 10h18M9 4v16" stroke="#2dd4bf" stroke-width="2" />
+                </svg>
+              </span>
+              <span>Excel &amp; Power Query</span>
+              <span class="tool-level">Advanced</span>
+            </div>
+            <ol class="tool-list">
+              <li>Multi-source data cleaning &amp; shaping</li>
+              <li>Pivot tables &amp; automated lookups</li>
+              <li>Repeatable query transformation workflows</li>
+            </ol>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <ellipse cx="12" cy="6" rx="7" ry="3" stroke="#60a5fa" stroke-width="2" />
+                  <path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" stroke="#60a5fa" stroke-width="2" />
+                </svg>
+              </span>
+              <span>SQL</span>
+              <span class="tool-level">Intermediate–Advanced</span>
+            </div>
+            <ol class="tool-list">
+              <li>Relational querying, joins, and filtering</li>
+              <li>Aggregations &amp; summary reporting</li>
+              <li>Schema inspection &amp; data validation</li>
+            </ol>
+          </div>
         </div>
+
         <div class="comp-box">
           <h3>Data &amp; Programming</h3>
-          <div class="skill-row">Python<div class="bar"><i style="width:80%"></i></div></div>
-          <div class="skill-row">Data Cleaning<div class="bar"><i style="width:88%"></i></div></div>
-          <div class="skill-row">ETL Processes<div class="bar"><i style="width:84%"></i></div></div>
-          <div class="skill-row">Data Modeling<div class="bar"><i style="width:86%"></i></div></div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 4h7a3 3 0 0 1 3 3v4H8a2 2 0 0 0-2 2v5H5a2 2 0 0 1-2-2V8a4 4 0 0 1 4-4Z" fill="#38bdf8" />
+                  <path d="M17 20h-7a3 3 0 0 1-3-3v-4h9a2 2 0 0 0 2-2V6h1a2 2 0 0 1 2 2v8a4 4 0 0 1-4 4Z" fill="#facc15" />
+                </svg>
+              </span>
+              <span>Python</span>
+              <span class="tool-level">Intermediate</span>
+            </div>
+            <ol class="tool-list">
+              <li>Tabular data inspection &amp; preprocessing</li>
+              <li>Scripted cleansing &amp; format normalization</li>
+              <li>Exploratory metric checks</li>
+            </ol>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v18M3 12h18" />
+                  <circle cx="12" cy="12" r="4" />
+                </svg>
+              </span>
+              <span>ETL &amp; Data Cleansing</span>
+              <span class="tool-level">Advanced</span>
+            </div>
+            <ol class="tool-list">
+              <li>Duplicate removal &amp; missing-value handling</li>
+              <li>Standardizing dates, codes, and categories</li>
+              <li>Staging datasets for BI consumption</li>
+            </ol>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-head">
+              <span class="tool-logo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="7" height="6" rx="1" />
+                  <rect x="14" y="4" width="7" height="6" rx="1" />
+                  <rect x="8.5" y="14" width="7" height="6" rx="1" />
+                  <path d="M6.5 10v2h11v-2M12 12v2" />
+                </svg>
+              </span>
+              <span>Data Modeling</span>
+              <span class="tool-level">Intermediate–Advanced</span>
+            </div>
+            <ol class="tool-list">
+              <li>Star-schema fact &amp; dimension design</li>
+              <li>Relationship cardinality &amp; filter direction</li>
+              <li>Documentation &amp; UAT readiness</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -724,24 +934,34 @@
       <div class="grid-2">
         <article class="media-card">
           <div class="thumb">
-            <img src="assets/logo biu.jpg" alt="Logo Universitas Bina Insani" onerror="this.style.display='none';this.parentElement.textContent='Logo BIU';" />
+            <img src="assets/logo biu.jpg" alt="Bina Insani University logo" onerror="this.style.display='none';this.parentElement.textContent='BIU Logo';" />
           </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Degree</span></div>
-            <h3>S1 Sistem Informasi — Universitas Bina Insani</h3>
-            <p>IPK 3.76 / 4.00 (Agu 2022 – Agu 2026). Skripsi: Sistem Informasi Lost &amp; Found Berbasis Web di PT Kereta Commuter Indonesia.</p>
+            <h3>
+              <a class="edu-link" href="https://pddikti.kemdiktisaintek.go.id/detail-mahasiswa/ZrDjmkTdX0SsbK1Tf_2MdNV00UdLpKr8XCGYDqR3490tch-mnT5n8T3QiIST_VE1YlVyYw==" target="_blank" rel="noopener noreferrer">
+                B.Sc. in Information Systems — Bina Insani University
+              </a>
+            </h3>
+            <p>
+              GPA: 3.76 / 4.00 (Aug 2022 – Aug 2026)<br/>
+              Thesis: Web-Based Lost &amp; Found Information System at PT Kereta Commuter Indonesia
+            </p>
           </div>
         </article>
         <article class="media-card">
           <div class="thumb">
-            <object data="assets/TOEFL.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" aria-label="Sertifikat TOEFL">
-              <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer">Buka Sertifikat TOEFL (PDF)</a>
+            <object data="assets/TOEFL.pdf#toolbar=0&navpanes=0&scrollbar=0" type="application/pdf" aria-label="TOEFL Certificate">
+              <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer">Open TOEFL Certificate (PDF)</a>
             </object>
           </div>
           <div class="media-body">
             <div class="badge-row"><span class="badge">Certificate</span></div>
-            <h3>TOEFL — Skor 500</h3>
-            <p>Diperoleh Juni 2026. <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer" style="color:#fcd34d;text-decoration:underline;">Lihat PDF penuh</a></p>
+            <h3>TOEFL — Score 500</h3>
+            <p>
+              Earned: June 2026<br/>
+              <a href="assets/TOEFL.pdf" target="_blank" rel="noopener noreferrer" style="color:#fcd34d;text-decoration:underline;">View full PDF</a>
+            </p>
           </div>
         </article>
       </div>
@@ -750,7 +970,7 @@
     <section id="contact" style="border-top:0;padding-top:24px;">
       <div class="cta-box">
         <h2>Let's turn your data into strategy.</h2>
-        <p>Terbuka untuk peluang Data Analyst, BI Developer, dan peran berbasis sistem informasi.</p>
+        <p>Open to opportunities in Data Analytics, Business Intelligence, and information systems roles.</p>
         <div class="btn-row" style="justify-content:center;">
           <a class="btn btn-amber" href="mailto:aryafadila628@gmail.com">Email Me</a>
           <a class="btn" href="https://www.linkedin.com/in/arya-fadila-a68692219/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -766,7 +986,7 @@
     </div>
   </footer>
 
-  <!-- Halaman Detail Dashboard / Project -->
+  <!-- Fullscreen Detail Overlay -->
   <div id="detailOverlay" class="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
     <div class="detail-topbar">
       <div class="detail-topbar-inner">
@@ -780,30 +1000,27 @@
           </span>
           <span>ARYA FADILA</span>
         </div>
-        <button class="btn btn-sm" type="button" onclick="closeCaseStudy()">← Kembali ke Portfolio</button>
+        <button class="btn btn-sm" type="button" onclick="closeCaseStudy()">← Back to Portfolio</button>
       </div>
     </div>
 
-    <div class="detail-wrap">
-      <!-- Video Demo di paling atas -->
+    <div id="detailWrap" class="detail-wrap">
+      <!-- Demo Video -->
       <div id="detailVideoBox" class="detail-video-box">
         <video id="detailVideo" controls preload="metadata" playsinline></video>
-        <div id="detailVideoNote" class="video-note">
-          Simpan file demo di folder <code>assets/</code> lalu isi <code>videoUrl</code> pada <code>CASE_STUDIES</code>.
-        </div>
       </div>
 
-      <!-- Embed Power BI -->
+      <!-- Power BI Embed -->
       <div id="detailFrameWrap" class="detail-frame">
         <iframe id="detailFrame" title="Power BI Dashboard" allowfullscreen="true"></iframe>
       </div>
 
       <div id="detailPlaceholder" class="detail-placeholder">
-        <strong>Embed Power BI belum diatur</strong>
-        <span>Isi <code>embedUrl</code> pada objek <code>CASE_STUDIES</code> untuk menampilkan dashboard interaktif.</span>
+        <strong>Power BI embed not configured</strong>
+        <span>Set <code>embedUrl</code> inside <code>CASE_STUDIES</code> to display the interactive dashboard.</span>
       </div>
 
-      <div id="detailKicker" class="detail-kicker">Dashboard Power BI · Analytics</div>
+      <div id="detailKicker" class="detail-kicker">Power BI Dashboard · Analytics</div>
       <h2 id="detailTitle" class="detail-title">Dataset Marketing Insights for E-Commerce Company</h2>
 
       <div class="author-row">
@@ -819,8 +1036,7 @@
           <div class="case-num">01</div>
           <h3 id="detailHeading1">Project Overview</h3>
           <p id="detailOverview">
-            Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon,
-            pajak kategori, serta profil pelanggan secara interaktif.
+            Dashboard to monitor sales performance, revenue, marketing spend, coupon effectiveness, category tax, and customer segments interactively.
           </p>
         </div>
         <div class="case-media">
@@ -836,7 +1052,7 @@
           <div class="case-num">02</div>
           <h3 id="detailHeading2">Monitoring Focus</h3>
           <p id="detailFocus">
-            ✓ Total Omzet · ✓ Total Marketing Spend · ✓ Kuantitas Produk · ✓ Efektivitas Kupon · ✓ Pajak per Kategori · ✓ Segmen Pelanggan
+            ✓ Total Revenue · ✓ Total Marketing Spend · ✓ Order Quantity · ✓ Coupon Effectiveness · ✓ Tax by Category · ✓ Customer Segments
           </p>
         </div>
       </div>
@@ -846,8 +1062,7 @@
           <div class="case-num">03</div>
           <h3 id="detailHeading3">Business Value</h3>
           <p id="detailValue">
-            Membantu tim pemasaran dan manajemen mengevaluasi efisiensi anggaran iklan,
-            mengidentifikasi produk unggulan, serta mengambil keputusan berbasis data.
+            Helps marketing and leadership evaluate ad spend efficiency, identify top-performing categories, and make data-driven decisions.
           </p>
         </div>
         <div class="case-media">
@@ -855,16 +1070,15 @@
         </div>
       </div>
 
-      <!-- Galeri semua tampilan modul Lost & Found di samping keterangan -->
       <div id="detailGallerySection" class="gallery-section" style="display:none;">
-        <h3 class="gallery-title">Tampilan Modul &amp; Detail Fitur Web Lost &amp; Found</h3>
+        <h3 class="gallery-title">Lost &amp; Found Module Views &amp; Feature Breakdown</h3>
         <div id="detailGalleryList" class="gallery-list"></div>
       </div>
 
       <div id="detailTags" class="detail-tags"></div>
 
       <div class="detail-footer-cta">
-        <button class="btn btn-amber" type="button" onclick="closeCaseStudy()">← Kembali ke Portfolio</button>
+        <button class="btn btn-amber" type="button" onclick="closeCaseStudy()">← Back to Portfolio</button>
       </div>
     </div>
   </div>
@@ -875,99 +1089,73 @@
 
     const CASE_STUDIES = {
       ecommerce: {
-        kicker: 'Dashboard Power BI · Analytics',
+        kicker: 'Power BI Dashboard · Analytics',
         title: 'Dataset Marketing Insights for E-Commerce Company',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiMzlhNTlkMjgtY2Q3My00NjQ5LTlmZjgtYjM5NGY4NmY2MDU2IiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: false,
         heading1: 'Project Overview',
-        overview: 'Dashboard untuk memantau performa penjualan, omzet, biaya pemasaran, efektivitas kupon, pajak kategori, serta profil pelanggan secara interaktif.',
+        overview: 'Dashboard to monitor sales performance, revenue, marketing spend, coupon effectiveness, category tax, and customer segments interactively.',
         heading2: 'Monitoring Focus',
-        focus: '✓ Total Omzet · ✓ Total Marketing Spend · ✓ Kuantitas · ✓ Efektivitas Kupon · ✓ Pajak per Kategori · ✓ Profil Pelanggan',
+        focus: '✓ Total Revenue · ✓ Total Marketing Spend · ✓ Quantity · ✓ Coupon Effectiveness · ✓ Tax by Category · ✓ Customer Profiles',
         heading3: 'Business Value',
-        value: 'Membantu tim pemasaran memantau pencapaian target, mengevaluasi efisiensi biaya promosi, dan menentukan fokus kategori produk.',
+        value: 'Helps marketing teams track target attainment, evaluate promotional ROI, and prioritize high-impact product categories.',
         img: 'assets/dashboard_1.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Data Modeling']
       },
       stock: {
-        kicker: 'Dashboard Power BI · Analytics',
+        kicker: 'Power BI Dashboard · Analytics',
         title: 'Indonesia Stock Market',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiNWE2M2RhOGQtYjgyOC00MmY1LWI0Y2MtMzIwMzA0ZWYyMzkzIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: true,
         heading1: 'Project Overview',
-        overview: 'Dashboard eksplorasi pasar saham Indonesia untuk memantau pergerakan harga emiten, tren historis, dan ringkasan aktivitas perdagangan berbasis dataset CSV/menit.',
+        overview: 'Exploratory dashboard for the Indonesian stock market to track ticker price movements, historical trends, and trading activity from CSV datasets.',
         heading2: 'Monitoring Focus',
-        focus: '✓ Pencarian Ticker Emiten · ✓ Tren Harga & Volatilitas · ✓ Perbandingan Periode · ✓ Ringkasan Volume',
+        focus: '✓ Ticker Search · ✓ Price Trends & Volatility · ✓ Period Comparisons · ✓ Volume Summary',
         heading3: 'Business Value',
-        value: 'Membantu pembaca menyaring emiten, memahami dinamika harga secara visual, dan menelusuri data mentah di folder proyek GitHub.',
+        value: 'Helps readers filter tickers, interpret price dynamics visually, and trace raw files in the GitHub project repository.',
         img: 'assets/dashboard_2.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Indonesia Stock Market']
       },
       javaTourism: {
-        kicker: 'Dashboard Power BI · Analytics',
-        title: 'Destinasi Wisata Pulau Jawa',
+        kicker: 'Power BI Dashboard · Analytics',
+        title: 'Java Island Tourism Destinations',
         embedUrl: 'https://app.powerbi.com/view?r=eyJrIjoiOTliNTQyMTEtNTE4ZS00YzE5LTgxNzYtYjUwNGMxYjliN2JlIiwidCI6ImNiYjJmNTBjLWZhYjUtNDQ4Zi1hNGU1LWMwYjA1YzMxY2NkYiJ9',
         videoUrl: '',
+        videoOnly: false,
         fitFull: false,
         heading1: 'Project Overview',
-        overview: 'Dashboard analisis data destinasi wisata di Pulau Jawa untuk membandingkan jumlah lokasi, kategori wisata, rata-rata rating, serta distribusi per provinsi.',
+        overview: 'Tourism analytics dashboard for Java Island comparing destination counts, attraction categories, average ratings, and provincial distribution.',
         heading2: 'Monitoring Focus',
-        focus: '✓ Filter Provinsi & Kota · ✓ Kategori Destinasi · ✓ Rating & Ulasan · ✓ Top Lokasi Wisata',
-        value: 'Membantu pemetaan potensi pariwisata regional, identifikasi destinasi unggulan, dan perencanaan promosi berbasis data.',
+        focus: '✓ Province & City Filters · ✓ Destination Categories · ✓ Ratings & Reviews · ✓ Top Attractions',
+        heading3: 'Business Value',
+        value: 'Supports regional tourism mapping, top-venue identification, and data-informed promotion planning.',
         img: 'assets/dashboard_3.png',
         tags: ['Power BI', 'DAX', 'Power Query', 'Tourism Analytics']
       },
       lostAndFound: {
         kicker: 'Web Information System · PT Kereta Commuter Indonesia',
-        title: 'Sistem Informasi Lost & Found — PT Kereta Commuter Indonesia',
+        title: 'Lost & Found Information System — PT Kereta Commuter Indonesia',
         embedUrl: '',
         videoUrl: 'assets/lost-and-found-demo.mp4',
         posterUrl: 'assets/lnf-dashboard.png',
+        videoOnly: true,
         fitFull: false,
         heading1: 'System Overview',
-        overview: 'Sistem informasi berbasis web untuk mendigitalisasi pencatatan barang hilang dan ditemukan, verifikasi penyerahan, serta pelacakan status klaim penumpang di PT Kereta Commuter Indonesia.',
+        overview: 'Web-based information system to digitize lost and found logging, handover verification, and passenger claim tracking at PT Kereta Commuter Indonesia.',
         heading2: 'Key Features & UAT',
-        focus: '✓ Analytics Overview & Filter Tanggal · ✓ Pencatatan Lost & Found · ✓ Alur Pengembalian · ✓ Manajemen Petugas & Aktivasi Akun',
-        value: 'Mengurangi ketergantungan pada arsip kertas, mempercepat pencarian data barang, dan meningkatkan akuntabilitas layanan Passenger Service.',
+        focus: '✓ Analytics Overview & Date Filters · ✓ Lost & Found Logging · ✓ Return Workflow · ✓ Staff Management & Account Activation',
+        value: 'Reduces reliance on paper archives, speeds up item lookups, and strengthens Passenger Service accountability.',
         img: 'assets/lnf-dashboard.png',
-        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI'],
-        gallery: [
-          {
-            title: '01 · Dashboard Analytics Overview',
-            img: 'assets/lnf-dashboard.png',
-            desc: 'Menampilkan ringkasan KPI Total Laporan Lost, Total Laporan Found, Success Rate pengembalian, barang yang perlu dikirim ke gudang (>7 hari), donut chart Status Penyelesaian (Closed, Destroyed, Donated), tren bulanan Lost & Found, serta filter rentang tanggal.'
-          },
-          {
-            title: '02 · Laporan Kehilangan Barang (Lost)',
-            img: 'assets/lnf-lost.png',
-            desc: 'Mengelola data laporan kehilangan penumpang lengkap dengan nomor pelaporan per stasiun, identitas penumpang, nomor tiket, status (MATCHED / CLOSED), filter status & tanggal, ekspor PDF, serta aksi cepat (PDF, WhatsApp, pencocokan, edit, hapus).'
-          },
-          {
-            title: '03 · Laporan Temuan Barang (Found)',
-            img: 'assets/lnf-found.png',
-            desc: 'Mencatat barang temuan di stasiun/kereta beserta foto barang, kategori (Barang / Barang Berharga), lokasi stasiun, petugas pencatat, info penyelesaian, status pelacakan, filter, dan cetak PDF.'
-          },
-          {
-            title: '04 · Pengembalian Barang',
-            img: 'assets/lnf-return.png',
-            desc: 'Merekam proses serah terima barang ke pemilik dengan data pelaporan dan pengambilan, waktu proses (tanggal lapor & ambil), dokumentasi foto serah terima, filter tanggal, serta ekspor bukti PDF.'
-          },
-          {
-            title: '05 · Data Petugas Passenger Service',
-            img: 'assets/lnf-employees.png',
-            desc: 'Menampilkan daftar akun petugas aktif beserta foto/inisial, NIP/ID, wilayah penugasan, email, status aktif, serta kontrol penonaktifan akun.'
-          },
-          {
-            title: '06 · Permintaan Aktivasi Akun',
-            img: 'assets/lnf-approvals.png',
-            desc: 'Menyediakan antrean verifikasi pendaftaran pengguna baru lengkap dengan tanggal pengajuan, status menunggu, badge jumlah permintaan, dan tombol Setujui atau Tolak.'
-          }
-        ]
+        tags: ['Laravel', 'PHP', 'MySQL', 'RBAC', 'UAT', 'PT KCI']
       }
     };
 
     const overlay = document.getElementById('detailOverlay');
+    const detailWrap = document.getElementById('detailWrap');
     const frameWrap = document.getElementById('detailFrameWrap');
     const videoBox = document.getElementById('detailVideoBox');
     const videoEl = document.getElementById('detailVideo');
@@ -1000,7 +1188,7 @@
       const data = CASE_STUDIES[key];
       if (!data) return;
 
-      document.getElementById('detailKicker').textContent = data.kicker || 'Dashboard Power BI · Analytics';
+      document.getElementById('detailKicker').textContent = data.kicker || 'Power BI Dashboard · Analytics';
       document.getElementById('detailTitle').textContent = data.title;
       document.getElementById('detailHeading1').textContent = data.heading1 || 'Project Overview';
       document.getElementById('detailHeading2').textContent = data.heading2 || 'Monitoring Focus';
@@ -1017,7 +1205,9 @@
       const tagsEl = document.getElementById('detailTags');
       tagsEl.innerHTML = data.tags.map((t) => `<span class="detail-tag">${t}</span>`).join('');
 
-      if (Array.isArray(data.gallery) && data.gallery.length > 0) {
+      detailWrap.classList.toggle('video-only', Boolean(data.videoOnly));
+
+      if (!data.videoOnly && Array.isArray(data.gallery) && data.gallery.length > 0) {
         galleryList.innerHTML = data.gallery.map((item, idx) => `
           <article class="gallery-item ${idx % 2 === 1 ? 'reverse' : ''}">
             <div class="gallery-media">
@@ -1070,6 +1260,7 @@
       videoEl.pause();
       videoEl.removeAttribute('src');
       videoBox.classList.remove('show');
+      detailWrap.classList.remove('video-only');
       frameWrap.style.display = '';
       placeholder.classList.remove('show');
       frameWrap.classList.remove('fit-full');
