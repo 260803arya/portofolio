@@ -165,7 +165,7 @@
       content: "";
       position: absolute;
       left: -34px;
-      top: 24px;
+      top: 32px;
       width: 18px;
       height: 18px;
       border-radius: 999px;
@@ -175,11 +175,11 @@
     .exp-header {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
     }
     .company-logo {
-      width: 56px;
-      height: 56px;
+      width: 96px;
+      height: 76px;
       border-radius: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -187,16 +187,27 @@
       place-items: center;
       overflow: hidden;
       flex-shrink: 0;
-      padding: 6px;
+      padding: 0;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .company-logo:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
     .company-logo img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       display: block;
+      transform: scale(1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .company-logo:hover img {
+      transform: scale(1.18);
     }
     .company-fallback {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #fcd34d;
@@ -536,6 +547,7 @@
       .pipe-step { width: 100%; }
       .pipe-arrow { transform: rotate(90deg); }
       .nav-links { display: none; }
+      .company-logo { width: 84px; height: 68px; }
       .detail-frame {
         --frame-scale: 0.65;
         height: 410px;
@@ -670,7 +682,7 @@
         <article class="exp-item">
           <div class="exp-header">
             <div class="company-logo">
-              <img src="assets/logo-cakrawala.jpg" alt="PT Cakrawala Sejahtera Insani logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <img src="assets/logo-cakrawala.png" alt="PT Cakrawala Sejahtera Insani logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
               <span class="company-fallback" style="display:none;">CSI<br/>PRINT</span>
             </div>
             <div>
@@ -690,7 +702,7 @@
         <article class="exp-item">
           <div class="exp-header">
             <div class="company-logo">
-              <img src="assets/logo-citra.jpg" alt="PT Citra Insan Mandiri logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+              <img src="assets/logo-citra.png" alt="PT Citra Insan Mandiri logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
               <span class="company-fallback" style="display:none;">CIM<br/>QC</span>
             </div>
             <div>
@@ -762,7 +774,7 @@
           <div class="media-body">
             <div class="badge-row"><span class="badge">Power BI</span><span class="badge">Tourism</span><span class="badge">Java</span></div>
             <h3>Java Island Tourism Destinations</h3>
-            <p>Distribution analysis of tourism attractions, categories, visitor ratings, and provincial comparisons across Java.</p>
+            <p>Distribution analysis of tourism attractions, categories, average ratings, and provincial comparisons across Java.</p>
             <div class="card-actions">
               <button class="btn btn-amber btn-sm" type="button" onclick="openCaseStudy('javaTourism')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
